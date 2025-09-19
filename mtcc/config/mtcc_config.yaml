@@ -1,0 +1,14 @@
+historia_meses: 18
+soporte_min_abs: 50
+soporte_min_pct_convenio: 0.03
+prof_arbol: 3
+min_hoja: 50
+umbral_dpd60_cumplidor_pp: -3.0
+umbral_dpd60_alerta_pp: 4.0
+umbral_ret_cumplidor_x: 0.5
+umbral_ret_alerta_x: 2.0
+umbral_baja_cumplidor_x: 0.7
+umbral_baja_alerta_x: 1.5
+ventana_futuro_retraso_meses: 3
+umbral_pago_incompleto_pct: 0.95
+publicar_top_k: 3

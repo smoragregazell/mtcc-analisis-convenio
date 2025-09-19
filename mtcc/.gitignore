@@ -1,0 +1,13 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+env/
+.venv*/
+.ipynb_checkpoints/
+
+# data outputs
+data/**/*.parquet
+data/**/*.feather
+data/**/*.jsonl
+outputs/

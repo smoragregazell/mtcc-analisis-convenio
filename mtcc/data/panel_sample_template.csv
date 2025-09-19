@@ -1,0 +1,4 @@
+convenio_id,credito_id,mes,edad,antig_meses,ingreso_mensual,cuota_mensual,contrato,puesto,zona,prioridades,contacto,domicilio_verificado,dias_atraso_max_mes,monto_retenido,monto_remesado,baja_flag
+COBATAB,1,2025-01-01,46,72,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,9000,0
+COBATAB,1,2025-02-01,46,73,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,8550,0
+EMPRESA_X,999,2025-01-01,29,10,15000,3750,interino,Operativo,Sur,si,1/3,no,60,3000,2400,0
