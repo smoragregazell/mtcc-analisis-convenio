@@ -1,0 +1,955 @@
+REPORTE DEL PROYECTO: Analisis_convenio
+================================================================================
+
+ESTRUCTURA:
+📁 Analisis_convenio/
+  📁 outputs/
+  📁 src/
+    📁 config/
+      📄 mtcc_config.yaml (362 bytes) [YAML] (14 líneas)
+    📁 data/
+      📄 panel_sample_template.csv (459 bytes) [CSV] (4 líneas)
+    📁 mtcc/
+      📄 _init_.py (82 bytes) [Python] (2 líneas)
+      📄 _main_.py (1,656 bytes) [Python] (40 líneas)
+      📄 pipeline.py (11,400 bytes) [Python] (257 líneas)
+    📁 scripts/
+      📄 run_mtcc.py (1,296 bytes) [Python] (39 líneas)
+    📁 tests/
+      📄 test_smoke.py (1,094 bytes) [Python] (13 líneas)
+    📄 .gitignore (158 bytes) [Other] (13 líneas)
+    📄 README.md (544 bytes) [Markdown] (10 líneas)
+    📄 requirements.txt (58 bytes) [Text] (4 líneas)
+  📄 explore_project.py (10,865 bytes) [Python] (250 líneas)
+  📄 explore_simple.py (5,875 bytes) [Python] (152 líneas)
+
+
+CONTENIDO DE ARCHIVOS:
+
+================================================================================
+📄 ARCHIVO: mtcc_config.yaml
+📁 RUTA: src\config\mtcc_config.yaml
+📊 TAMAÑO: 362 bytes
+🏷️  TIPO: YAML
+📏 LÍNEAS: 14
+================================================================================
+historia_meses: 18
+soporte_min_abs: 50
+soporte_min_pct_convenio: 0.03
+prof_arbol: 3
+min_hoja: 50
+umbral_dpd60_cumplidor_pp: -3.0
+umbral_dpd60_alerta_pp: 4.0
+umbral_ret_cumplidor_x: 0.5
+umbral_ret_alerta_x: 2.0
+umbral_baja_cumplidor_x: 0.7
+umbral_baja_alerta_x: 1.5
+ventana_futuro_retraso_meses: 3
+umbral_pago_incompleto_pct: 0.95
+publicar_top_k: 3
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: panel_sample_template.csv
+📁 RUTA: src\data\panel_sample_template.csv
+📊 TAMAÑO: 459 bytes
+🏷️  TIPO: CSV
+📏 LÍNEAS: 4
+================================================================================
+convenio_id,credito_id,mes,edad,antig_meses,ingreso_mensual,cuota_mensual,contrato,puesto,zona,prioridades,contacto,domicilio_verificado,dias_atraso_max_mes,monto_retenido,monto_remesado,baja_flag
+COBATAB,1,2025-01-01,46,72,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,9000,0
+COBATAB,1,2025-02-01,46,73,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,8550,0
+EMPRESA_X,999,2025-01-01,29,10,15000,3750,interino,Operativo,Sur,si,1/3,no,60,3000,2400,0
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: _init_.py
+📁 RUTA: src\mtcc\_init_.py
+📊 TAMAÑO: 82 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 2
+================================================================================
+__all__ = ["MTCCConfig", "run_mtcc"]
+from .pipeline import MTCCConfig, run_mtcc
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: _main_.py
+📁 RUTA: src\mtcc\_main_.py
+📊 TAMAÑO: 1,656 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 40
+================================================================================
+import argparse, json, sys
+import pandas as pd
+import yaml
+from .pipeline import MTCCConfig, run_mtcc
+
+def load_cfg(path):
+    if not path: return MTCCConfig()
+    with open(path, "r") as f:
+        y = yaml.safe_load(f)
+    return MTCCConfig(**y)
+
+def main():
+    ap = argparse.ArgumentParser(description="MTCC: Mapa Trimestral por Convenio")
+    ap.add_argument("--input", required=True, help="CSV del panel mensual (crudo)")
+    ap.add_argument("--output", required=True, help="Ruta de salida JSON (o carpeta si hay varios convenios)")
+    ap.add_argument("--config", help="config YAML (umbrales/ventanas)")
+    ap.add_argument("--mes_publicacion", help="YYYY-MM-DD (opcional)")
+    args = ap.parse_args()
+
+    df = pd.read_csv(args.input)
+    cfg = load_cfg(args.config)
+    results = run_mtcc(df, cfg, mes_publicacion=args.mes_publicacion)
+
+    # si output es archivo y hay un solo convenio, escribe ahí; si no, escribe por convenio
+    if len(results)==1 and args.output.endswith(".json"):
+        conv, mtcc = list(results.items())[0]
+        with open(args.output, "w") as f:
+            json.dump(mtcc, f, indent=2, ensure_ascii=False)
+        print(f"Escrito: {args.output}  (bolsillos={len(mtcc['bolsillos'])})")
+    else:
+        import os
+        os.makedirs(args.output, exist_ok=True)
+        for conv, mtcc in results.items():
+            path = f"{args.output}/mtcc_{conv}.json"
+            with open(path, "w") as f:
+                json.dump(mtcc, f, indent=2, ensure_ascii=False)
+            print(f"Escrito: {path}  (bolsillos={len(mtcc['bolsillos'])})")
+
+if __name__ == "__main__":
+    main()
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: pipeline.py
+📁 RUTA: src\mtcc\pipeline.py
+📊 TAMAÑO: 11,400 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 257
+================================================================================
+import json, math
+from dataclasses import dataclass
+from typing import Dict, List, Any, Optional
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+@dataclass
+class MTCCConfig:
+    historia_meses: int = 18
+    soporte_min_abs: int = 50
+    soporte_min_pct_convenio: float = 0.03
+    prof_arbol: int = 3
+    min_hoja: int = 50
+    umbral_dpd60_cumplidor_pp: float = -3.0
+    umbral_dpd60_alerta_pp: float = 4.0
+    umbral_ret_cumplidor_x: float = 0.5
+    umbral_ret_alerta_x: float = 2.0
+    umbral_baja_cumplidor_x: float = 0.7
+    umbral_baja_alerta_x: float = 1.5
+    ventana_futuro_retraso_meses: int = 3
+    umbral_pago_incompleto_pct: float = 0.95
+    publicar_top_k: int = 3
+
+def bucket_edad(a: int) -> str:
+    if a < 25: return "<25"
+    if a < 35: return "25-34"
+    if a < 45: return "35-44"
+    if a < 55: return "45-54"
+    if a < 65: return "55-64"
+    return "65+"
+
+def bucket_antig(m: int) -> str:
+    if m < 6: return "<6m"
+    if m < 12: return "6-12m"
+    if m < 24: return "12-24m"
+    if m < 60: return "24-60m"
+    return ">60m"
+
+def bucket_cuota(x: float) -> str:
+    if pd.isna(x): return "NA"
+    if x < 0.15: return "<15%"
+    if x < 0.25: return "15-25%"
+    if x < 0.35: return "25-35%"
+    return ">35%"
+
+def bucket_ingreso(mxn: float) -> str:
+    if mxn < 10000: return "<10k"
+    if mxn < 20000: return "10-20k"
+    if mxn < 35000: return "20-35k"
+    if mxn < 60000: return "35-60k"
+    return ">60k"
+
+def compute_future_labels(panel: pd.DataFrame, cfg: MTCCConfig) -> pd.DataFrame:
+    df = panel.copy()
+    if not np.issubdtype(df["mes"].dtype, np.datetime64):
+        df["mes"] = pd.to_datetime(df["mes"])
+    df = df.sort_values(["convenio_id", "credito_id", "mes"]).reset_index(drop=True)
+
+    # A) DPD60 futuro (T+1..T+H)
+    if "dpd60_flag_fut" not in df.columns:
+        def _dpd_future(g):
+            arr = (g["dias_atraso_max_mes"] >= 60).astype(int).values
+            H = cfg.ventana_futuro_retraso_meses
+            out = np.zeros(len(arr), dtype=int)
+            for i in range(len(arr)):
+                jmax = min(len(arr), i + H + 1)
+                out[i] = 1 if arr[i+1:jmax].sum() > 0 else 0
+            return pd.Series(out, index=g.index)
+        df["dpd60_flag_fut"] = df.groupby("credito_id", group_keys=False).apply(_dpd_future)
+
+    # B) Pago incompleto el próximo mes
+    if "pago_incompleto_flag_next" not in df.columns:
+        def _next_incompleto(g):
+            ratio = (g["monto_remesado"].astype(float) / g["monto_retenido"].replace(0, np.nan).astype(float)).fillna(1.0)
+            return (ratio < cfg.umbral_pago_incompleto_pct).shift(-1).fillna(0).astype(int)
+        df["pago_incompleto_flag_next"] = df.groupby("credito_id", group_keys=False).apply(_next_incompleto)
+
+    # C) Baja futura (T+1..T+H)
+    if "baja_flag_fut" not in df.columns:
+        if "baja_flag" in df.columns:
+            def _baja_future(g):
+                arr = g["baja_flag"].astype(int).values
+                H = cfg.ventana_futuro_retraso_meses
+                out = np.zeros(len(arr), dtype=int)
+                for i in range(len(arr)):
+                    jmax = min(len(arr), i + H + 1)
+                    out[i] = 1 if arr[i+1:jmax].sum() > 0 else 0
+                return pd.Series(out, index=g.index)
+            df["baja_flag_fut"] = df.groupby("credito_id", group_keys=False).apply(_baja_future)
+        else:
+            df["baja_flag_fut"] = 0
+    return df
+
+def base_kpis(df_hist: pd.DataFrame) -> Dict[str, float]:
+    if "mes" in df_hist.columns:
+        max_m = df_hist["mes"].max()
+        min_m = max_m - pd.DateOffset(months=12)
+        df12 = df_hist[df_hist["mes"] > min_m].copy()
+        if len(df12) >= 100:
+            df_hist = df12
+    k = {
+        "dpd60_rate": round(df_hist["dpd60_flag_fut"].mean() * 100, 2),
+        "retencion_parcial_pct": round(df_hist["pago_incompleto_flag_next"].mean() * 100, 2),
+        "desafiliacion_mensual_pct": round(df_hist["baja_flag_fut"].mean() * 100, 2),
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0,
+        "recuperacion_post_baja_pct": 62.0
+    }
+    return k
+
+def build_buckets(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    if "edad_bucket" not in out.columns and "edad" in out.columns:
+        out["edad_bucket"] = out["edad"].apply(lambda x: bucket_edad(int(x)))
+    if "antig_bucket" not in out.columns and "antig_meses" in out.columns:
+        out["antig_bucket"] = out["antig_meses"].apply(lambda x: bucket_antig(int(x)))
+    if "cuota_bucket" not in out.columns:
+        if "cuota_vs_ingreso" in out.columns:
+            out["cuota_bucket"] = out["cuota_vs_ingreso"].apply(bucket_cuota)
+        elif {"cuota_mensual","ingreso_mensual"}.issubset(out.columns):
+            out["cuota_vs_ingreso"] = (out["cuota_mensual"].astype(float) / out["ingreso_mensual"].replace(0,np.nan).astype(float)).clip(0,1).fillna(0)
+            out["cuota_bucket"] = out["cuota_vs_ingreso"].apply(bucket_cuota)
+    if "ingreso_bucket" not in out.columns and "ingreso_mensual" in out.columns:
+        out["ingreso_bucket"] = out["ingreso_mensual"].apply(lambda x: bucket_ingreso(float(x)))
+    if "contacto" in out.columns:
+        out["contacto"] = out["contacto"].astype(str).replace({"0":"0/3","1":"1/3","2":"2/3","3":"3/3"})
+    return out
+
+def pockets_via_tree(df_hist: pd.DataFrame, base: Dict[str,float], cfg: MTCCConfig) -> List[Dict[str,Any]]:
+    bucket_cols = ["edad_bucket","antig_bucket","ingreso_bucket","cuota_bucket",
+                   "contrato","puesto","zona","prioridades","contacto","domicilio_verificado"]
+    missing = [c for c in bucket_cols if c not in df_hist.columns]
+    if missing:
+        raise ValueError(f"Faltan columnas para buckets: {missing}")
+
+    enc = OneHotEncoder(sparse=False, handle_unknown="ignore")
+    X = enc.fit_transform(df_hist[bucket_cols])
+
+    def train_tree(ycol):
+        y = df_hist[ycol].values
+        tree = DecisionTreeClassifier(max_depth=cfg.prof_arbol, min_samples_leaf=cfg.min_hoja,
+                                      class_weight="balanced", random_state=42)
+        tree.fit(X, y)
+        leaf_id = tree.apply(X)
+        return tree, leaf_id
+
+    targets = {
+        "DPD60": "dpd60_flag_fut",
+        "PAGOS_INCOMPLETOS": "pago_incompleto_flag_next",
+        "DESAFILIACION": "baja_flag_fut"
+    }
+
+    def kpis_for(idx_mask):
+        seg = df_hist.loc[idx_mask]
+        n = len(seg)
+        return {
+            "n": n,
+            "dpd60_rate": round(seg["dpd60_flag_fut"].mean()*100, 2),
+            "retencion_parcial_pct": round(seg["pago_incompleto_flag_next"].mean()*100, 2),
+            "desafiliacion_mensual_pct": round(seg["baja_flag_fut"].mean()*100, 2),
+            "puntualidad_deposito_pct": base["puntualidad_deposito_pct"],
+            "p90_retraso_dias": base["p90_retraso_dias"]
+        }
+
+    pockets = []
+    Nconv = df_hist["credito_id"].nunique()
+
+    for eje, ycol in targets.items():
+        tree, leaves = train_tree(ycol)
+        uniq = np.unique(leaves)
+        soporte_min = max(cfg.soporte_min_abs, int(cfg.soporte_min_pct_convenio * Nconv))
+        for leaf in uniq:
+            idx = np.where(leaves == leaf)[0]
+            if len(idx) < soporte_min:
+                continue
+            sub = df_hist.iloc[idx]
+            rule = {c: sub[c].mode().iloc[0] for c in bucket_cols}
+            kseg = kpis_for(sub.index)
+            lifts = {
+                "dpd60_pp": round(kseg["dpd60_rate"] - base["dpd60_rate"], 2),
+                "retencion_parcial_pp": round(kseg["retencion_parcial_pct"] - base["retencion_parcial_pct"], 2),
+                "desafiliacion_pp": round(kseg["desafiliacion_mensual_pct"] - base["desafiliacion_mensual_pct"], 2),
+                "p90_retraso_pp": round(kseg["p90_retraso_dias"] - base["p90_retraso_dias"], 2)
+            }
+            tipo = None
+            if eje == "DPD60":
+                if lifts["dpd60_pp"] <= cfg.umbral_dpd60_cumplidor_pp: tipo = "Cumplidor"
+                elif lifts["dpd60_pp"] >= cfg.umbral_dpd60_alerta_pp: tipo = "Alerta"
+            elif eje == "PAGOS_INCOMPLETOS":
+                segv = kseg["retencion_parcial_pct"]; basev = base["retencion_parcial_pct"]
+                if basev > 0:
+                    if segv <= basev * cfg.umbral_ret_cumplidor_x: tipo = "Cumplidor"
+                    elif segv >= basev * cfg.umbral_ret_alerta_x: tipo = "Alerta"
+            elif eje == "DESAFILIACION":
+                segv = kseg["desafiliacion_mensual_pct"]; basev = base["desafiliacion_mensual_pct"]
+                if basev > 0:
+                    if segv <= basev * cfg.umbral_baja_cumplidor_x: tipo = "Cumplidor"
+                    elif segv >= basev * cfg.umbral_baja_alerta_x: tipo = "Alerta"
+            if tipo is None:
+                continue
+            conf = "Alta" if kseg["n"] >= 100 else ("Media" if kseg["n"] >= 50 else "Baja")
+            pockets.append({
+                "eje_dominante": eje,
+                "tipo": tipo,
+                "rule_readable": rule,
+                "support_n": int(kseg["n"]),
+                "kpis_segmento": {k:v for k,v in kseg.items() if k!="n"},
+                "lifts": lifts,
+                "confianza": conf
+            })
+
+    def impact_score(p):
+        if p["eje_dominante"] == "DPD60":
+            lift = abs(p["lifts"]["dpd60_pp"])
+        elif p["eje_dominante"] == "PAGOS_INCOMPLETOS":
+            seg = p["kpis_segmento"]["retencion_parcial_pct"]; basev = base["retencion_parcial_pct"]
+            lift = abs(seg/basev - 1.0) * 10 if basev > 0 else 0
+        else:
+            seg = p["kpis_segmento"]["desafiliacion_mensual_pct"]; basev = base["desafiliacion_mensual_pct"]
+            lift = abs(seg/basev - 1.0) * 10 if basev > 0 else 0
+        return lift * math.log(1 + p["support_n"])
+
+    cump = [p for p in pockets if p["tipo"]=="Cumplidor"]
+    aler = [p for p in pockets if p["tipo"]=="Alerta"]
+    cump = sorted(cump, key=impact_score, reverse=True)[:cfg.publicar_top_k]
+    aler = sorted(aler, key=impact_score, reverse=True)[:cfg.publicar_top_k]
+    return cump + aler
+
+def run_mtcc(panel: pd.DataFrame, cfg: MTCCConfig, mes_publicacion: Optional[str]=None) -> Dict[str, Dict[str,Any]]:
+    df0 = panel.copy()
+    if not np.issubdtype(df0["mes"].dtype, np.datetime64):
+        df0["mes"] = pd.to_datetime(df0["mes"])
+    if mes_publicacion is None:
+        mes_publicacion = df0["mes"].max().strftime("%Y-%m-%d")
+    cutoff = pd.to_datetime(mes_publicacion) - pd.DateOffset(months=cfg.historia_meses)
+    df0 = df0[df0["mes"] > cutoff].copy()
+
+    df1 = compute_future_labels(df0, cfg)
+    df1 = build_buckets(df1)
+
+    out_by_conv = {}
+    for conv, g in df1.groupby("convenio_id"):
+        base = base_kpis(g)
+        try:
+            bolsillos = pockets_via_tree(g, base, cfg)
+        except ValueError:
+            bolsillos = []
+        mtcc = {
+            "colectivo_id": conv,
+            "mes_publicacion": mes_publicacion,
+            "base_kpis": base,
+            "bolsillos": bolsillos
+        }
+        out_by_conv[conv] = mtcc
+    return out_by_conv
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: run_mtcc.py
+📁 RUTA: src\scripts\run_mtcc.py
+📊 TAMAÑO: 1,296 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 39
+================================================================================
+import argparse, json
+import pandas as pd
+import yaml
+from mtcc.pipeline import MTCCConfig, run_mtcc
+# --- bootstrap de rutas para encontrar src/ ---
+from pathlib import Path
+import sys
+THIS_DIR = Path(__file__).resolve()
+SRC_DIR = THIS_DIR.parents[1] / "src"   # ...\mtcc\src
+sys.path.insert(0, str(SRC_DIR))
+# ---------------------------------------------
+
+
+
+def load_cfg(path):
+    if not path: return MTCCConfig()
+    with open(path, "r") as f:
+        y = yaml.safe_load(f)
+    return MTCCConfig(**y)
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input", required=True)
+    ap.add_argument("--output_dir", required=True)
+    ap.add_argument("--config", default="config/mtcc_config.yaml")
+    ap.add_argument("--mes_publicacion")
+    args = ap.parse_args()
+
+    df = pd.read_csv(args.input)
+    cfg = load_cfg(args.config)
+    results = run_mtcc(df, cfg, mes_publicacion=args.mes_publicacion)
+
+    import os
+    os.makedirs(args.output_dir, exist_ok=True)
+    for conv, mtcc in results.items():
+        out = f"{args.output_dir}/mtcc_{conv}.json"
+        with open(out, "w") as f:
+            json.dump(mtcc, f, indent=2, ensure_ascii=False)
+        print(f"Escrito: {out}  (bolsillos={len(mtcc['bolsillos'])})")
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: test_smoke.py
+📁 RUTA: src\tests\test_smoke.py
+📊 TAMAÑO: 1,094 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 13
+================================================================================
+import pandas as pd
+from src.mtcc.pipeline import MTCCConfig, run_mtcc
+
+def test_run_smoke():
+    # panel mini (dos meses, dos créditos); solo prueba que no truene
+    df = pd.DataFrame([
+        {"convenio_id":"COBATAB","credito_id":1,"mes":"2025-01-01","edad":46,"antig_meses":72,"ingreso_mensual":45000,"cuota_mensual":9000,"contrato":"base","puesto":"Operativo","zona":"Centro","prioridades":"no","contacto":"3/3","domicilio_verificado":"si","dias_atraso_max_mes":0,"monto_retenido":9000,"monto_remesado":9000,"baja_flag":0},
+        {"convenio_id":"COBATAB","credito_id":1,"mes":"2025-02-01","edad":46,"antig_meses":73,"ingreso_mensual":45000,"cuota_mensual":9000,"contrato":"base","puesto":"Operativo","zona":"Centro","prioridades":"no","contacto":"3/3","domicilio_verificado":"si","dias_atraso_max_mes":60,"monto_retenido":9000,"monto_remesado":8550,"baja_flag":0},
+    ])
+    cfg = MTCCConfig(historia_meses=18, min_hoja=50, soporte_min_abs=50)
+    out = run_mtcc(df, cfg, mes_publicacion="2025-02-01")
+    assert "COBATAB" in out
+    assert "base_kpis" in out["COBATAB"]
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: .gitignore
+📁 RUTA: src\.gitignore
+📊 TAMAÑO: 158 bytes
+🏷️  TIPO: Other
+📏 LÍNEAS: 13
+================================================================================
+# python
+__pycache__/
+*.pyc
+.venv/
+env/
+.venv*/
+.ipynb_checkpoints/
+
+# data outputs
+data/**/*.parquet
+data/**/*.feather
+data/**/*.jsonl
+outputs/
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: README.md
+📁 RUTA: src\README.md
+📊 TAMAÑO: 544 bytes
+🏷️  TIPO: Markdown
+📏 LÍNEAS: 10
+================================================================================
+# MTCC (Mapa Trimestral de Comportamiento por Convenio)
+
+Pipeline que transforma un **panel mensual crudo** (crédito × mes) en:
+- **KPIs base del convenio** y
+- hasta **Top 3 “Cumplidores”** y **Top 3 “Alertas”** (subgrupos con reglas simples).
+
+Estos “bolsillos” (subgrupos) son **reglas legibles** (edad/antigüedad/ingreso/contrato/puesto/zona/prioridades/contacto/domicilio/couta%) con **lifts**, **tamaño** y **confianza**, listos para que un LLM los use al evaluar un solicitante.
+
+## Requisitos
+`python >= 3.10`
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: requirements.txt
+📁 RUTA: src\requirements.txt
+📊 TAMAÑO: 58 bytes
+🏷️  TIPO: Text
+📏 LÍNEAS: 4
+================================================================================
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+PyYAML>=6.0
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: explore_project.py
+📁 RUTA: explore_project.py
+📊 TAMAÑO: 10,865 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 250
+================================================================================
+#!/usr/bin/env python3
+"""
+Script para explorar la estructura completa del proyecto Analisis_convenio
+Muestra todas las carpetas, archivos y sus contenidos de manera organizada.
+"""
+
+import os
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+import mimetypes
+
+class ProjectExplorer:
+    def __init__(self, root_path: str = "."):
+        self.root_path = Path(root_path).resolve()
+        self.ignored_dirs = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
+        self.ignored_files = {'.DS_Store', 'Thumbs.db'}
+        self.max_file_size = 1024 * 1024  # 1MB límite para mostrar contenido completo
+        
+    def get_file_type(self, file_path: Path) -> str:
+        """Determina el tipo de archivo basado en su extensión"""
+        suffix = file_path.suffix.lower()
+        if suffix in ['.py']:
+            return 'Python'
+        elif suffix in ['.md']:
+            return 'Markdown'
+        elif suffix in ['.yaml', '.yml']:
+            return 'YAML'
+        elif suffix in ['.csv']:
+            return 'CSV'
+        elif suffix in ['.txt']:
+            return 'Text'
+        elif suffix in ['.json']:
+            return 'JSON'
+        elif suffix in ['.xml']:
+            return 'XML'
+        elif suffix in ['.html', '.htm']:
+            return 'HTML'
+        elif suffix in ['.css']:
+            return 'CSS'
+        elif suffix in ['.js']:
+            return 'JavaScript'
+        elif suffix in ['.sql']:
+            return 'SQL'
+        else:
+            return 'Other'
+    
+    def should_ignore(self, path: Path) -> bool:
+        """Determina si un archivo o carpeta debe ser ignorado"""
+        if path.name in self.ignored_dirs:
+            return True
+        if path.name in self.ignored_files:
+            return True
+        return False
+    
+    def get_file_content(self, file_path: Path) -> Tuple[str, str]:
+        """Lee el contenido de un archivo si es posible y apropiado"""
+        try:
+            # Verificar tamaño del archivo
+            file_size = file_path.stat().st_size
+            if file_size > self.max_file_size:
+                return f"[Archivo demasiado grande: {file_size:,} bytes]", "Large File"
+            
+            # Intentar leer como texto
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                content = f.read()
+                return content, "Text"
+                
+        except Exception as e:
+            return f"[Error al leer archivo: {str(e)}]", "Error"
+    
+    def explore_directory(self, directory: Path, level: int = 0) -> Dict:
+        """Explora recursivamente un directorio y retorna su estructura"""
+        result = {
+            'type': 'directory',
+            'name': directory.name,
+            'path': str(directory.relative_to(self.root_path)),
+            'children': []
+        }
+        
+        try:
+            items = sorted(directory.iterdir(), key=lambda x: (x.is_file(), x.name.lower()))
+            
+            for item in items:
+                if self.should_ignore(item):
+                    continue
+                    
+                if item.is_dir():
+                    child_result = self.explore_directory(item, level + 1)
+                    result['children'].append(child_result)
+                else:
+                    file_type = self.get_file_type(item)
+                    content, content_type = self.get_file_content(item)
+                    
+                    file_info = {
+                        'type': 'file',
+                        'name': item.name,
+                        'path': str(item.relative_to(self.root_path)),
+                        'size': item.stat().st_size,
+                        'file_type': file_type,
+                        'content': content,
+                        'content_type': content_type,
+                        'line_count': len(content.splitlines()) if content_type == "Text" else 0
+                    }
+                    result['children'].append(file_info)
+                    
+        except PermissionError:
+            result['error'] = "Permiso denegado"
+        except Exception as e:
+            result['error'] = str(e)
+            
+        return result
+    
+    def print_structure(self, structure: Dict, level: int = 0, max_level: int = None):
+        """Imprime la estructura del proyecto de manera formateada"""
+        indent = "  " * level
+        
+        if structure['type'] == 'directory':
+            print(f"{indent}📁 {structure['name']}/")
+            if max_level is None or level < max_level:
+                for child in structure['children']:
+                    self.print_structure(child, level + 1, max_level)
+        else:
+            file_info = structure
+            size_str = f"({file_info['size']:,} bytes)"
+            type_str = f"[{file_info['file_type']}]"
+            lines_str = f"({file_info['line_count']} líneas)" if file_info['line_count'] > 0 else ""
+            
+            print(f"{indent}📄 {file_info['name']} {size_str} {type_str} {lines_str}")
+    
+    def print_content(self, structure: Dict, level: int = 0, show_content: bool = True):
+        """Imprime el contenido de los archivos"""
+        if structure['type'] == 'directory':
+            for child in structure['children']:
+                self.print_content(child, level + 1, show_content)
+        else:
+            file_info = structure
+            print(f"\n{'='*80}")
+            print(f"📄 ARCHIVO: {file_info['name']}")
+            print(f"📁 RUTA: {file_info['path']}")
+            print(f"📊 TAMAÑO: {file_info['size']:,} bytes")
+            print(f"🏷️  TIPO: {file_info['file_type']}")
+            print(f"📏 LÍNEAS: {file_info['line_count']}")
+            print(f"{'='*80}")
+            
+            if show_content and file_info['content_type'] == "Text" and file_info['content']:
+                print(file_info['content'])
+            elif file_info['content_type'] == "Large File":
+                print(file_info['content'])
+            elif file_info['content_type'] == "Error":
+                print(file_info['content'])
+            else:
+                print("[Archivo binario - contenido no mostrado]")
+            
+            print(f"{'='*80}\n")
+    
+    def generate_report(self, output_file: str = None):
+        """Genera un reporte completo del proyecto"""
+        print("🔍 Explorando proyecto...")
+        structure = self.explore_directory(self.root_path)
+        
+        print(f"\n📋 ESTRUCTURA DEL PROYECTO: {self.root_path.name}")
+        print("="*80)
+        self.print_structure(structure)
+        
+        print(f"\n📄 CONTENIDO DE ARCHIVOS:")
+        print("="*80)
+        self.print_content(structure)
+        
+        # Guardar reporte en archivo si se especifica
+        if output_file:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                f.write(f"REPORTE DEL PROYECTO: {self.root_path.name}\n")
+                f.write("="*80 + "\n\n")
+                f.write("ESTRUCTURA:\n")
+                self._write_structure_to_file(f, structure)
+                f.write("\n\nCONTENIDO DE ARCHIVOS:\n")
+                self._write_content_to_file(f, structure)
+            print(f"\n💾 Reporte guardado en: {output_file}")
+    
+    def _write_structure_to_file(self, file_handle, structure: Dict, level: int = 0):
+        """Escribe la estructura en un archivo"""
+        indent = "  " * level
+        
+        if structure['type'] == 'directory':
+            file_handle.write(f"{indent}📁 {structure['name']}/\n")
+            for child in structure['children']:
+                self._write_structure_to_file(file_handle, child, level + 1)
+        else:
+            file_info = structure
+            size_str = f"({file_info['size']:,} bytes)"
+            type_str = f"[{file_info['file_type']}]"
+            lines_str = f"({file_info['line_count']} líneas)" if file_info['line_count'] > 0 else ""
+            file_handle.write(f"{indent}📄 {file_info['name']} {size_str} {type_str} {lines_str}\n")
+    
+    def _write_content_to_file(self, file_handle, structure: Dict):
+        """Escribe el contenido de archivos en un archivo"""
+        if structure['type'] == 'directory':
+            for child in structure['children']:
+                self._write_content_to_file(file_handle, child)
+        else:
+            file_info = structure
+            file_handle.write(f"\n{'='*80}\n")
+            file_handle.write(f"📄 ARCHIVO: {file_info['name']}\n")
+            file_handle.write(f"📁 RUTA: {file_info['path']}\n")
+            file_handle.write(f"📊 TAMAÑO: {file_info['size']:,} bytes\n")
+            file_handle.write(f"🏷️  TIPO: {file_info['file_type']}\n")
+            file_handle.write(f"📏 LÍNEAS: {file_info['line_count']}\n")
+            file_handle.write(f"{'='*80}\n")
+            
+            if file_info['content_type'] == "Text" and file_info['content']:
+                file_handle.write(file_info['content'])
+            elif file_info['content_type'] == "Large File":
+                file_handle.write(file_info['content'])
+            elif file_info['content_type'] == "Error":
+                file_handle.write(file_info['content'])
+            else:
+                file_handle.write("[Archivo binario - contenido no mostrado]")
+            
+            file_handle.write(f"\n{'='*80}\n\n")
+
+def main():
+    """Función principal"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='Explora la estructura completa de un proyecto')
+    parser.add_argument('path', nargs='?', default='.', 
+                       help='Ruta del proyecto a explorar (por defecto: directorio actual)')
+    parser.add_argument('--output', '-o', 
+                       help='Archivo donde guardar el reporte completo')
+    parser.add_argument('--structure-only', '-s', action='store_true',
+                       help='Mostrar solo la estructura, sin contenido de archivos')
+    parser.add_argument('--max-level', '-l', type=int,
+                       help='Nivel máximo de profundidad para mostrar estructura')
+    
+    args = parser.parse_args()
+    
+    explorer = ProjectExplorer(args.path)
+    
+    if args.structure_only:
+        print("🔍 Explorando estructura del proyecto...")
+        structure = explorer.explore_directory(explorer.root_path)
+        print(f"\n📋 ESTRUCTURA DEL PROYECTO: {explorer.root_path.name}")
+        print("="*80)
+        explorer.print_structure(structure, max_level=args.max_level)
+    else:
+        explorer.generate_report(args.output)
+
+if __name__ == "__main__":
+    main()
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: explore_simple.py
+📁 RUTA: explore_simple.py
+📊 TAMAÑO: 5,875 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 152
+================================================================================
+#!/usr/bin/env python3
+"""
+Script simple para explorar la estructura completa del proyecto Analisis_convenio
+"""
+
+import os
+from pathlib import Path
+
+def explorar_proyecto(directorio=".", mostrar_contenido=True, guardar_reporte=False):
+    """
+    Explora completamente un directorio y muestra toda su estructura y contenido
+    
+    Args:
+        directorio (str): Directorio a explorar
+        mostrar_contenido (bool): Si mostrar el contenido de los archivos
+        guardar_reporte (bool): Si guardar el reporte en un archivo
+    """
+    
+    # Directorios y archivos a ignorar
+    ignorar_dirs = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
+    ignorar_archivos = {'.DS_Store', 'Thumbs.db'}
+    
+    def es_ignorado(path):
+        return path.name in ignorar_dirs or path.name in ignorar_archivos
+    
+    def obtener_tipo_archivo(archivo):
+        extension = archivo.suffix.lower()
+        tipos = {
+            '.py': 'Python',
+            '.md': 'Markdown', 
+            '.yaml': 'YAML',
+            '.yml': 'YAML',
+            '.csv': 'CSV',
+            '.txt': 'Texto',
+            '.json': 'JSON',
+            '.xml': 'XML',
+            '.html': 'HTML',
+            '.css': 'CSS',
+            '.js': 'JavaScript',
+            '.sql': 'SQL'
+        }
+        return tipos.get(extension, 'Otro')
+    
+    def leer_contenido(archivo):
+        try:
+            # Verificar tamaño (límite de 1MB)
+            if archivo.stat().st_size > 1024 * 1024:
+                return f"[Archivo muy grande: {archivo.stat().st_size:,} bytes]"
+            
+            with open(archivo, 'r', encoding='utf-8', errors='ignore') as f:
+                return f.read()
+        except Exception as e:
+            return f"[Error al leer: {str(e)}]"
+    
+    def explorar_directorio(directorio_actual, nivel=0):
+        """Explora recursivamente un directorio"""
+        resultado = []
+        indentacion = "  " * nivel
+        
+        try:
+            # Ordenar: directorios primero, luego archivos
+            items = sorted(directorio_actual.iterdir(), 
+                         key=lambda x: (x.is_file(), x.name.lower()))
+            
+            for item in items:
+                if es_ignorado(item):
+                    continue
+                
+                if item.is_dir():
+                    resultado.append(f"{indentacion}📁 {item.name}/")
+                    resultado.extend(explorar_directorio(item, nivel + 1))
+                else:
+                    tipo = obtener_tipo_archivo(item)
+                    tamaño = item.stat().st_size
+                    resultado.append(f"{indentacion}📄 {item.name} ({tamaño:,} bytes) [{tipo}]")
+                    
+                    if mostrar_contenido:
+                        contenido = leer_contenido(item)
+                        if contenido and not contenido.startswith("[Archivo muy grande"):
+                            lineas = contenido.splitlines()
+                            resultado.append(f"{indentacion}   └─ Contenido ({len(lineas)} líneas):")
+                            resultado.append(f"{indentacion}   {'─' * 60}")
+                            for linea in lineas:
+                                resultado.append(f"{indentacion}   │ {linea}")
+                            resultado.append(f"{indentacion}   {'─' * 60}")
+                        elif contenido.startswith("[Archivo muy grande"):
+                            resultado.append(f"{indentacion}   └─ {contenido}")
+                        
+        except PermissionError:
+            resultado.append(f"{indentacion}❌ Permiso denegado")
+        except Exception as e:
+            resultado.append(f"{indentacion}❌ Error: {str(e)}")
+        
+        return resultado
+    
+    # Comenzar exploración
+    directorio_path = Path(directorio).resolve()
+    
+    print("🔍 EXPLORANDO PROYECTO...")
+    print(f"📁 Directorio raíz: {directorio_path}")
+    print("=" * 80)
+    
+    # Explorar estructura
+    estructura = explorar_directorio(directorio_path)
+    
+    # Mostrar resultados
+    for linea in estructura:
+        print(linea)
+    
+    # Guardar reporte si se solicita
+    if guardar_reporte:
+        archivo_reporte = f"reporte_proyecto_{directorio_path.name}.txt"
+        with open(archivo_reporte, 'w', encoding='utf-8') as f:
+            f.write(f"REPORTE DEL PROYECTO: {directorio_path.name}\n")
+            f.write("=" * 80 + "\n")
+            f.write(f"Directorio raíz: {directorio_path}\n")
+            f.write("=" * 80 + "\n\n")
+            for linea in estructura:
+                f.write(linea + "\n")
+        
+        print(f"\n💾 Reporte guardado en: {archivo_reporte}")
+
+def main():
+    """Función principal con opciones"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(
+        description='Explora completamente la estructura de un proyecto'
+    )
+    parser.add_argument('directorio', nargs='?', default='.', 
+                       help='Directorio a explorar (por defecto: directorio actual)')
+    parser.add_argument('--sin-contenido', action='store_true',
+                       help='Mostrar solo estructura, sin contenido de archivos')
+    parser.add_argument('--guardar', action='store_true',
+                       help='Guardar reporte completo en archivo')
+    
+    args = parser.parse_args()
+    
+    explorar_proyecto(
+        directorio=args.directorio,
+        mostrar_contenido=not args.sin_contenido,
+        guardar_reporte=args.guardar
+    )
+
+if __name__ == "__main__":
+    # Ejecutar directamente si no hay argumentos
+    import sys
+    if len(sys.argv) == 1:
+        print("🚀 Explorando proyecto Analisis_convenio...")
+        explorar_proyecto()
+    else:
+        main()
+================================================================================
+

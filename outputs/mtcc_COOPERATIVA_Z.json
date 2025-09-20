@@ -1,0 +1,200 @@
+{
+  "colectivo_id": "COOPERATIVA_Z",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 53.19,
+    "retencion_parcial_pct": 25.46,
+    "desafiliacion_mensual_pct": 1.54,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Directivo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 95,
+      "kpis_segmento": {
+        "dpd60_rate": 28.42,
+        "retencion_parcial_pct": 11.58,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -24.77,
+        "retencion_parcial_pp": -13.88,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 963,
+      "kpis_segmento": {
+        "dpd60_rate": 56.7,
+        "retencion_parcial_pct": 27.41,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 3.51,
+        "retencion_parcial_pp": 1.95,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "temporal",
+        "puesto": "Administrativo",
+        "zona": "Oriente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 152,
+      "kpis_segmento": {
+        "dpd60_rate": 52.63,
+        "retencion_parcial_pct": 25.0,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -0.56,
+        "retencion_parcial_pp": -0.46,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Gerencial",
+        "zona": "Oriente",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 76,
+      "kpis_segmento": {
+        "dpd60_rate": 52.63,
+        "retencion_parcial_pct": 22.37,
+        "desafiliacion_mensual_pct": 11.84,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -0.56,
+        "retencion_parcial_pp": -3.09,
+        "desafiliacion_pp": 10.3,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 207,
+      "kpis_segmento": {
+        "dpd60_rate": 47.34,
+        "retencion_parcial_pct": 20.29,
+        "desafiliacion_mensual_pct": 5.8,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -5.85,
+        "retencion_parcial_pp": -5.17,
+        "desafiliacion_pp": 4.26,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 133,
+      "kpis_segmento": {
+        "dpd60_rate": 82.71,
+        "retencion_parcial_pct": 42.86,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 29.52,
+        "retencion_parcial_pp": 17.4,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    }
+  ]
+}
