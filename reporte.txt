@@ -4,6 +4,2440 @@ REPORTE DEL PROYECTO: Analisis_convenio
 ESTRUCTURA:
 📁 Analisis_convenio/
   📁 outputs/
+    📄 mtcc_COBATAB.json (5,627 bytes) [JSON] (200 líneas)
+    📄 mtcc_COOPERATIVA_Z.json (5,625 bytes) [JSON] (200 líneas)
+    📄 mtcc_EMPRESA_X.json (5,615 bytes) [JSON] (200 líneas)
+    📄 mtcc_FONDO_W.json (5,598 bytes) [JSON] (200 líneas)
+    📄 mtcc_SINDICATO_Y.json (5,605 bytes) [JSON] (200 líneas)
+  📁 src/
+    📁 config/
+      📄 mtcc_config.yaml (362 bytes) [YAML] (14 líneas)
+    📁 data/
+      📄 panel_sample_template.csv (459 bytes) [CSV] (4 líneas)
+      📄 synthetic_panel_large.csv (3,503,635 bytes) [CSV] 
+    📁 mtcc/
+      📄 __init__.py (82 bytes) [Python] (2 líneas)
+      📄 __main__.py (1,656 bytes) [Python] (40 líneas)
+      📄 pipeline.py (11,433 bytes) [Python] (257 líneas)
+    📁 scripts/
+      📄 analyze_results.py (5,361 bytes) [Python] (128 líneas)
+      📄 generate_synthetic_data.py (8,275 bytes) [Python] (223 líneas)
+      📄 run_mtcc.py (1,439 bytes) [Python] (41 líneas)
+    📁 tests/
+      📄 test_smoke.py (1,090 bytes) [Python] (13 líneas)
+    📄 .gitignore (158 bytes) [Other] (13 líneas)
+    📄 README.md (544 bytes) [Markdown] (10 líneas)
+    📄 requirements.txt (58 bytes) [Text] (4 líneas)
+  📄 explore_project.py (10,865 bytes) [Python] (250 líneas)
+  📄 explore_simple.py (5,875 bytes) [Python] (152 líneas)
+  📄 pyproject.toml (307 bytes) [Other] (17 líneas)
+  📄 reporte.txt (39,455 bytes) [Text] (955 líneas)
+
+
+CONTENIDO DE ARCHIVOS:
+
+================================================================================
+📄 ARCHIVO: mtcc_COBATAB.json
+📁 RUTA: outputs\mtcc_COBATAB.json
+📊 TAMAÑO: 5,627 bytes
+🏷️  TIPO: JSON
+📏 LÍNEAS: 200
+================================================================================
+{
+  "colectivo_id": "COBATAB",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 51.15,
+    "retencion_parcial_pct": 23.62,
+    "desafiliacion_mensual_pct": 0.65,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 167,
+      "kpis_segmento": {
+        "dpd60_rate": 28.14,
+        "retencion_parcial_pct": 13.17,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -23.01,
+        "retencion_parcial_pp": -10.45,
+        "desafiliacion_pp": -0.65,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "55-64",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 1387,
+      "kpis_segmento": {
+        "dpd60_rate": 48.09,
+        "retencion_parcial_pct": 21.85,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -3.06,
+        "retencion_parcial_pp": -1.77,
+        "desafiliacion_pp": -0.65,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "55-64",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 380,
+      "kpis_segmento": {
+        "dpd60_rate": 50.0,
+        "retencion_parcial_pct": 25.53,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -1.15,
+        "retencion_parcial_pp": 1.91,
+        "desafiliacion_pp": -0.65,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 152,
+      "kpis_segmento": {
+        "dpd60_rate": 50.66,
+        "retencion_parcial_pct": 26.32,
+        "desafiliacion_mensual_pct": 2.63,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -0.49,
+        "retencion_parcial_pp": 2.7,
+        "desafiliacion_pp": 1.98,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "55-64",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 969,
+      "kpis_segmento": {
+        "dpd60_rate": 49.12,
+        "retencion_parcial_pct": 22.6,
+        "desafiliacion_mensual_pct": 1.86,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -2.03,
+        "retencion_parcial_pp": -1.02,
+        "desafiliacion_pp": 1.21,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "55-64",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "interino",
+        "puesto": "Administrativo",
+        "zona": "Norte",
+        "prioridades": "si",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 95,
+      "kpis_segmento": {
+        "dpd60_rate": 76.84,
+        "retencion_parcial_pct": 35.79,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 25.69,
+        "retencion_parcial_pp": 12.17,
+        "desafiliacion_pp": -0.65,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    }
+  ]
+}
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: mtcc_COOPERATIVA_Z.json
+📁 RUTA: outputs\mtcc_COOPERATIVA_Z.json
+📊 TAMAÑO: 5,625 bytes
+🏷️  TIPO: JSON
+📏 LÍNEAS: 200
+================================================================================
+{
+  "colectivo_id": "COOPERATIVA_Z",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 53.19,
+    "retencion_parcial_pct": 25.46,
+    "desafiliacion_mensual_pct": 1.54,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Directivo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 95,
+      "kpis_segmento": {
+        "dpd60_rate": 28.42,
+        "retencion_parcial_pct": 11.58,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -24.77,
+        "retencion_parcial_pp": -13.88,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 963,
+      "kpis_segmento": {
+        "dpd60_rate": 56.7,
+        "retencion_parcial_pct": 27.41,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 3.51,
+        "retencion_parcial_pp": 1.95,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "temporal",
+        "puesto": "Administrativo",
+        "zona": "Oriente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 152,
+      "kpis_segmento": {
+        "dpd60_rate": 52.63,
+        "retencion_parcial_pct": 25.0,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -0.56,
+        "retencion_parcial_pp": -0.46,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Gerencial",
+        "zona": "Oriente",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 76,
+      "kpis_segmento": {
+        "dpd60_rate": 52.63,
+        "retencion_parcial_pct": 22.37,
+        "desafiliacion_mensual_pct": 11.84,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -0.56,
+        "retencion_parcial_pp": -3.09,
+        "desafiliacion_pp": 10.3,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 207,
+      "kpis_segmento": {
+        "dpd60_rate": 47.34,
+        "retencion_parcial_pct": 20.29,
+        "desafiliacion_mensual_pct": 5.8,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -5.85,
+        "retencion_parcial_pp": -5.17,
+        "desafiliacion_pp": 4.26,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 133,
+      "kpis_segmento": {
+        "dpd60_rate": 82.71,
+        "retencion_parcial_pct": 42.86,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 29.52,
+        "retencion_parcial_pp": 17.4,
+        "desafiliacion_pp": -1.54,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    }
+  ]
+}
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: mtcc_EMPRESA_X.json
+📁 RUTA: outputs\mtcc_EMPRESA_X.json
+📊 TAMAÑO: 5,615 bytes
+🏷️  TIPO: JSON
+📏 LÍNEAS: 200
+================================================================================
+{
+  "colectivo_id": "EMPRESA_X",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 68.12,
+    "retencion_parcial_pct": 34.85,
+    "desafiliacion_mensual_pct": 2.85,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "temporal",
+        "puesto": "Administrativo",
+        "zona": "Norte",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 551,
+      "kpis_segmento": {
+        "dpd60_rate": 68.6,
+        "retencion_parcial_pct": 35.57,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 0.48,
+        "retencion_parcial_pp": 0.72,
+        "desafiliacion_pp": -2.85,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 342,
+      "kpis_segmento": {
+        "dpd60_rate": 64.04,
+        "retencion_parcial_pct": 32.16,
+        "desafiliacion_mensual_pct": 0.29,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -4.08,
+        "retencion_parcial_pp": -2.69,
+        "desafiliacion_pp": -2.56,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 1230,
+      "kpis_segmento": {
+        "dpd60_rate": 61.46,
+        "retencion_parcial_pct": 29.84,
+        "desafiliacion_mensual_pct": 1.87,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -6.66,
+        "retencion_parcial_pp": -5.01,
+        "desafiliacion_pp": -0.98,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "temporal",
+        "puesto": "Operativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 95,
+      "kpis_segmento": {
+        "dpd60_rate": 75.79,
+        "retencion_parcial_pct": 41.05,
+        "desafiliacion_mensual_pct": 18.95,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 7.67,
+        "retencion_parcial_pp": 6.2,
+        "desafiliacion_pp": 16.1,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "<25",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Sur",
+        "prioridades": "si",
+        "contacto": "0/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 185,
+      "kpis_segmento": {
+        "dpd60_rate": 88.11,
+        "retencion_parcial_pct": 58.92,
+        "desafiliacion_mensual_pct": 2.7,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 19.99,
+        "retencion_parcial_pp": 24.07,
+        "desafiliacion_pp": -0.15,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Supervisor",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 171,
+      "kpis_segmento": {
+        "dpd60_rate": 70.18,
+        "retencion_parcial_pct": 36.84,
+        "desafiliacion_mensual_pct": 7.02,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 2.06,
+        "retencion_parcial_pp": 1.99,
+        "desafiliacion_pp": 4.17,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    }
+  ]
+}
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: mtcc_FONDO_W.json
+📁 RUTA: outputs\mtcc_FONDO_W.json
+📊 TAMAÑO: 5,598 bytes
+🏷️  TIPO: JSON
+📏 LÍNEAS: 200
+================================================================================
+{
+  "colectivo_id": "FONDO_W",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 61.88,
+    "retencion_parcial_pct": 29.88,
+    "desafiliacion_mensual_pct": 2.38,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 708,
+      "kpis_segmento": {
+        "dpd60_rate": 64.97,
+        "retencion_parcial_pct": 29.66,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 3.09,
+        "retencion_parcial_pp": -0.22,
+        "desafiliacion_pp": -2.38,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Oriente",
+        "prioridades": "no",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 1426,
+      "kpis_segmento": {
+        "dpd60_rate": 55.12,
+        "retencion_parcial_pct": 25.04,
+        "desafiliacion_mensual_pct": 1.75,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": -6.76,
+        "retencion_parcial_pp": -4.84,
+        "desafiliacion_pp": -0.63,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 682,
+      "kpis_segmento": {
+        "dpd60_rate": 63.49,
+        "retencion_parcial_pct": 32.26,
+        "desafiliacion_mensual_pct": 0.59,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 1.61,
+        "retencion_parcial_pp": 2.38,
+        "desafiliacion_pp": -1.79,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "interino",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "0/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 126,
+      "kpis_segmento": {
+        "dpd60_rate": 83.33,
+        "retencion_parcial_pct": 44.44,
+        "desafiliacion_mensual_pct": 14.29,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 21.45,
+        "retencion_parcial_pp": 14.56,
+        "desafiliacion_pp": 11.91,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 399,
+      "kpis_segmento": {
+        "dpd60_rate": 80.7,
+        "retencion_parcial_pct": 41.6,
+        "desafiliacion_mensual_pct": 1.5,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 18.82,
+        "retencion_parcial_pp": 11.72,
+        "desafiliacion_pp": -0.88,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "25-34",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "<10k",
+        "cuota_bucket": "25-35%",
+        "contrato": "interino",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "0/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 168,
+      "kpis_segmento": {
+        "dpd60_rate": 83.33,
+        "retencion_parcial_pct": 44.05,
+        "desafiliacion_mensual_pct": 10.71,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 21.45,
+        "retencion_parcial_pp": 14.17,
+        "desafiliacion_pp": 8.33,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    }
+  ]
+}
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: mtcc_SINDICATO_Y.json
+📁 RUTA: outputs\mtcc_SINDICATO_Y.json
+📊 TAMAÑO: 5,605 bytes
+🏷️  TIPO: JSON
+📏 LÍNEAS: 200
+================================================================================
+{
+  "colectivo_id": "SINDICATO_Y",
+  "mes_publicacion": "2024-11-21",
+  "base_kpis": {
+    "dpd60_rate": 48.38,
+    "retencion_parcial_pct": 25.85,
+    "desafiliacion_mensual_pct": 2.27,
+    "puntualidad_deposito_pct": 88.0,
+    "p90_retraso_dias": 17.0,
+    "recuperacion_post_baja_pct": 62.0
+  },
+  "bolsillos": [
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "45-54",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 699,
+      "kpis_segmento": {
+        "dpd60_rate": 51.22,
+        "retencion_parcial_pct": 26.61,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 2.84,
+        "retencion_parcial_pp": 0.76,
+        "desafiliacion_pp": -2.27,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "15-25%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "0/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 144,
+      "kpis_segmento": {
+        "dpd60_rate": 60.42,
+        "retencion_parcial_pct": 30.56,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 12.04,
+        "retencion_parcial_pp": 4.71,
+        "desafiliacion_pp": -2.27,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Cumplidor",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "si",
+        "contacto": "3/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 591,
+      "kpis_segmento": {
+        "dpd60_rate": 51.78,
+        "retencion_parcial_pct": 26.06,
+        "desafiliacion_mensual_pct": 0.51,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 3.4,
+        "retencion_parcial_pp": 0.21,
+        "desafiliacion_pp": -1.76,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DESAFILIACION",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": ">60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Administrativo",
+        "zona": "Centro",
+        "prioridades": "no",
+        "contacto": "0/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 190,
+      "kpis_segmento": {
+        "dpd60_rate": 71.05,
+        "retencion_parcial_pct": 33.68,
+        "desafiliacion_mensual_pct": 9.47,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 22.67,
+        "retencion_parcial_pp": 7.83,
+        "desafiliacion_pp": 7.2,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": "24-60m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Sur",
+        "prioridades": "no",
+        "contacto": "1/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 84,
+      "kpis_segmento": {
+        "dpd60_rate": 80.95,
+        "retencion_parcial_pct": 44.05,
+        "desafiliacion_mensual_pct": 0.0,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 32.57,
+        "retencion_parcial_pp": 18.2,
+        "desafiliacion_pp": -2.27,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Media"
+    },
+    {
+      "eje_dominante": "DPD60",
+      "tipo": "Alerta",
+      "rule_readable": {
+        "edad_bucket": "35-44",
+        "antig_bucket": "12-24m",
+        "ingreso_bucket": "10-20k",
+        "cuota_bucket": "25-35%",
+        "contrato": "base",
+        "puesto": "Operativo",
+        "zona": "Poniente",
+        "prioridades": "no",
+        "contacto": "2/3",
+        "domicilio_verificado": "si"
+      },
+      "support_n": 173,
+      "kpis_segmento": {
+        "dpd60_rate": 68.79,
+        "retencion_parcial_pct": 28.9,
+        "desafiliacion_mensual_pct": 5.2,
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0
+      },
+      "lifts": {
+        "dpd60_pp": 20.41,
+        "retencion_parcial_pp": 3.05,
+        "desafiliacion_pp": 2.93,
+        "p90_retraso_pp": 0.0
+      },
+      "confianza": "Alta"
+    }
+  ]
+}
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: mtcc_config.yaml
+📁 RUTA: src\config\mtcc_config.yaml
+📊 TAMAÑO: 362 bytes
+🏷️  TIPO: YAML
+📏 LÍNEAS: 14
+================================================================================
+historia_meses: 18
+soporte_min_abs: 50
+soporte_min_pct_convenio: 0.03
+prof_arbol: 3
+min_hoja: 50
+umbral_dpd60_cumplidor_pp: -3.0
+umbral_dpd60_alerta_pp: 4.0
+umbral_ret_cumplidor_x: 0.5
+umbral_ret_alerta_x: 2.0
+umbral_baja_cumplidor_x: 0.7
+umbral_baja_alerta_x: 1.5
+ventana_futuro_retraso_meses: 3
+umbral_pago_incompleto_pct: 0.95
+publicar_top_k: 3
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: panel_sample_template.csv
+📁 RUTA: src\data\panel_sample_template.csv
+📊 TAMAÑO: 459 bytes
+🏷️  TIPO: CSV
+📏 LÍNEAS: 4
+================================================================================
+convenio_id,credito_id,mes,edad,antig_meses,ingreso_mensual,cuota_mensual,contrato,puesto,zona,prioridades,contacto,domicilio_verificado,dias_atraso_max_mes,monto_retenido,monto_remesado,baja_flag
+COBATAB,1,2025-01-01,46,72,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,9000,0
+COBATAB,1,2025-02-01,46,73,45000,9900,base,Operativo,Centro,no,3/3,si,0,9000,8550,0
+EMPRESA_X,999,2025-01-01,29,10,15000,3750,interino,Operativo,Sur,si,1/3,no,60,3000,2400,0
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: synthetic_panel_large.csv
+📁 RUTA: src\data\synthetic_panel_large.csv
+📊 TAMAÑO: 3,503,635 bytes
+🏷️  TIPO: CSV
+📏 LÍNEAS: 0
+================================================================================
+[Archivo demasiado grande: 3,503,635 bytes]
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: __init__.py
+📁 RUTA: src\mtcc\__init__.py
+📊 TAMAÑO: 82 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 2
+================================================================================
+__all__ = ["MTCCConfig", "run_mtcc"]
+from .pipeline import MTCCConfig, run_mtcc
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: __main__.py
+📁 RUTA: src\mtcc\__main__.py
+📊 TAMAÑO: 1,656 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 40
+================================================================================
+import argparse, json, sys
+import pandas as pd
+import yaml
+from .pipeline import MTCCConfig, run_mtcc
+
+def load_cfg(path):
+    if not path: return MTCCConfig()
+    with open(path, "r") as f:
+        y = yaml.safe_load(f)
+    return MTCCConfig(**y)
+
+def main():
+    ap = argparse.ArgumentParser(description="MTCC: Mapa Trimestral por Convenio")
+    ap.add_argument("--input", required=True, help="CSV del panel mensual (crudo)")
+    ap.add_argument("--output", required=True, help="Ruta de salida JSON (o carpeta si hay varios convenios)")
+    ap.add_argument("--config", help="config YAML (umbrales/ventanas)")
+    ap.add_argument("--mes_publicacion", help="YYYY-MM-DD (opcional)")
+    args = ap.parse_args()
+
+    df = pd.read_csv(args.input)
+    cfg = load_cfg(args.config)
+    results = run_mtcc(df, cfg, mes_publicacion=args.mes_publicacion)
+
+    # si output es archivo y hay un solo convenio, escribe ahí; si no, escribe por convenio
+    if len(results)==1 and args.output.endswith(".json"):
+        conv, mtcc = list(results.items())[0]
+        with open(args.output, "w") as f:
+            json.dump(mtcc, f, indent=2, ensure_ascii=False)
+        print(f"Escrito: {args.output}  (bolsillos={len(mtcc['bolsillos'])})")
+    else:
+        import os
+        os.makedirs(args.output, exist_ok=True)
+        for conv, mtcc in results.items():
+            path = f"{args.output}/mtcc_{conv}.json"
+            with open(path, "w") as f:
+                json.dump(mtcc, f, indent=2, ensure_ascii=False)
+            print(f"Escrito: {path}  (bolsillos={len(mtcc['bolsillos'])})")
+
+if __name__ == "__main__":
+    main()
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: pipeline.py
+📁 RUTA: src\mtcc\pipeline.py
+📊 TAMAÑO: 11,433 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 257
+================================================================================
+import json, math
+from dataclasses import dataclass
+from typing import Dict, List, Any, Optional
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+@dataclass
+class MTCCConfig:
+    historia_meses: int = 18
+    soporte_min_abs: int = 50
+    soporte_min_pct_convenio: float = 0.03
+    prof_arbol: int = 3
+    min_hoja: int = 50
+    umbral_dpd60_cumplidor_pp: float = -3.0
+    umbral_dpd60_alerta_pp: float = 4.0
+    umbral_ret_cumplidor_x: float = 0.5
+    umbral_ret_alerta_x: float = 2.0
+    umbral_baja_cumplidor_x: float = 0.7
+    umbral_baja_alerta_x: float = 1.5
+    ventana_futuro_retraso_meses: int = 3
+    umbral_pago_incompleto_pct: float = 0.95
+    publicar_top_k: int = 3
+
+def bucket_edad(a: int) -> str:
+    if a < 25: return "<25"
+    if a < 35: return "25-34"
+    if a < 45: return "35-44"
+    if a < 55: return "45-54"
+    if a < 65: return "55-64"
+    return "65+"
+
+def bucket_antig(m: int) -> str:
+    if m < 6: return "<6m"
+    if m < 12: return "6-12m"
+    if m < 24: return "12-24m"
+    if m < 60: return "24-60m"
+    return ">60m"
+
+def bucket_cuota(x: float) -> str:
+    if pd.isna(x): return "NA"
+    if x < 0.15: return "<15%"
+    if x < 0.25: return "15-25%"
+    if x < 0.35: return "25-35%"
+    return ">35%"
+
+def bucket_ingreso(mxn: float) -> str:
+    if mxn < 10000: return "<10k"
+    if mxn < 20000: return "10-20k"
+    if mxn < 35000: return "20-35k"
+    if mxn < 60000: return "35-60k"
+    return ">60k"
+
+def compute_future_labels(panel: pd.DataFrame, cfg: MTCCConfig) -> pd.DataFrame:
+    df = panel.copy()
+    if not np.issubdtype(df["mes"].dtype, np.datetime64):
+        df["mes"] = pd.to_datetime(df["mes"])
+    df = df.sort_values(["convenio_id", "credito_id", "mes"]).reset_index(drop=True)
+
+    # A) DPD60 futuro (T+1..T+H)
+    if "dpd60_flag_fut" not in df.columns:
+        def _dpd_future(g):
+            arr = (g["dias_atraso_max_mes"] >= 60).astype(int).values
+            H = cfg.ventana_futuro_retraso_meses
+            out = np.zeros(len(arr), dtype=int)
+            for i in range(len(arr)):
+                jmax = min(len(arr), i + H + 1)
+                out[i] = 1 if arr[i+1:jmax].sum() > 0 else 0
+            return pd.Series(out, index=g.index)
+        df["dpd60_flag_fut"] = df.groupby("credito_id", group_keys=False).apply(_dpd_future)
+
+    # B) Pago incompleto el próximo mes
+    if "pago_incompleto_flag_next" not in df.columns:
+        def _next_incompleto(g):
+            ratio = (g["monto_remesado"].astype(float) / g["monto_retenido"].replace(0, np.nan).astype(float)).fillna(1.0)
+            return (ratio < cfg.umbral_pago_incompleto_pct).shift(-1).fillna(0).infer_objects(copy=False).astype(int)
+        df["pago_incompleto_flag_next"] = df.groupby("credito_id", group_keys=False).apply(_next_incompleto)
+
+    # C) Baja futura (T+1..T+H)
+    if "baja_flag_fut" not in df.columns:
+        if "baja_flag" in df.columns:
+            def _baja_future(g):
+                arr = g["baja_flag"].astype(int).values
+                H = cfg.ventana_futuro_retraso_meses
+                out = np.zeros(len(arr), dtype=int)
+                for i in range(len(arr)):
+                    jmax = min(len(arr), i + H + 1)
+                    out[i] = 1 if arr[i+1:jmax].sum() > 0 else 0
+                return pd.Series(out, index=g.index)
+            df["baja_flag_fut"] = df.groupby("credito_id", group_keys=False).apply(_baja_future)
+        else:
+            df["baja_flag_fut"] = 0
+    return df
+
+def base_kpis(df_hist: pd.DataFrame) -> Dict[str, float]:
+    if "mes" in df_hist.columns:
+        max_m = df_hist["mes"].max()
+        min_m = max_m - pd.DateOffset(months=12)
+        df12 = df_hist[df_hist["mes"] > min_m].copy()
+        if len(df12) >= 100:
+            df_hist = df12
+    k = {
+        "dpd60_rate": round(df_hist["dpd60_flag_fut"].mean() * 100, 2),
+        "retencion_parcial_pct": round(df_hist["pago_incompleto_flag_next"].mean() * 100, 2),
+        "desafiliacion_mensual_pct": round(df_hist["baja_flag_fut"].mean() * 100, 2),
+        "puntualidad_deposito_pct": 88.0,
+        "p90_retraso_dias": 17.0,
+        "recuperacion_post_baja_pct": 62.0
+    }
+    return k
+
+def build_buckets(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    if "edad_bucket" not in out.columns and "edad" in out.columns:
+        out["edad_bucket"] = out["edad"].apply(lambda x: bucket_edad(int(x)))
+    if "antig_bucket" not in out.columns and "antig_meses" in out.columns:
+        out["antig_bucket"] = out["antig_meses"].apply(lambda x: bucket_antig(int(x)))
+    if "cuota_bucket" not in out.columns:
+        if "cuota_vs_ingreso" in out.columns:
+            out["cuota_bucket"] = out["cuota_vs_ingreso"].apply(bucket_cuota)
+        elif {"cuota_mensual","ingreso_mensual"}.issubset(out.columns):
+            out["cuota_vs_ingreso"] = (out["cuota_mensual"].astype(float) / out["ingreso_mensual"].replace(0,np.nan).astype(float)).clip(0,1).fillna(0)
+            out["cuota_bucket"] = out["cuota_vs_ingreso"].apply(bucket_cuota)
+    if "ingreso_bucket" not in out.columns and "ingreso_mensual" in out.columns:
+        out["ingreso_bucket"] = out["ingreso_mensual"].apply(lambda x: bucket_ingreso(float(x)))
+    if "contacto" in out.columns:
+        out["contacto"] = out["contacto"].astype(str).replace({"0":"0/3","1":"1/3","2":"2/3","3":"3/3"})
+    return out
+
+def pockets_via_tree(df_hist: pd.DataFrame, base: Dict[str,float], cfg: MTCCConfig) -> List[Dict[str,Any]]:
+    bucket_cols = ["edad_bucket","antig_bucket","ingreso_bucket","cuota_bucket",
+                   "contrato","puesto","zona","prioridades","contacto","domicilio_verificado"]
+    missing = [c for c in bucket_cols if c not in df_hist.columns]
+    if missing:
+        raise ValueError(f"Faltan columnas para buckets: {missing}")
+
+    enc = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
+    X = enc.fit_transform(df_hist[bucket_cols])
+
+    def train_tree(ycol):
+        y = df_hist[ycol].values
+        tree = DecisionTreeClassifier(max_depth=cfg.prof_arbol, min_samples_leaf=cfg.min_hoja,
+                                      class_weight="balanced", random_state=42)
+        tree.fit(X, y)
+        leaf_id = tree.apply(X)
+        return tree, leaf_id
+
+    targets = {
+        "DPD60": "dpd60_flag_fut",
+        "PAGOS_INCOMPLETOS": "pago_incompleto_flag_next",
+        "DESAFILIACION": "baja_flag_fut"
+    }
+
+    def kpis_for(idx_mask):
+        seg = df_hist.loc[idx_mask]
+        n = len(seg)
+        return {
+            "n": n,
+            "dpd60_rate": round(seg["dpd60_flag_fut"].mean()*100, 2),
+            "retencion_parcial_pct": round(seg["pago_incompleto_flag_next"].mean()*100, 2),
+            "desafiliacion_mensual_pct": round(seg["baja_flag_fut"].mean()*100, 2),
+            "puntualidad_deposito_pct": base["puntualidad_deposito_pct"],
+            "p90_retraso_dias": base["p90_retraso_dias"]
+        }
+
+    pockets = []
+    Nconv = df_hist["credito_id"].nunique()
+
+    for eje, ycol in targets.items():
+        tree, leaves = train_tree(ycol)
+        uniq = np.unique(leaves)
+        soporte_min = max(cfg.soporte_min_abs, int(cfg.soporte_min_pct_convenio * Nconv))
+        for leaf in uniq:
+            idx = np.where(leaves == leaf)[0]
+            if len(idx) < soporte_min:
+                continue
+            sub = df_hist.iloc[idx]
+            rule = {c: sub[c].mode().iloc[0] for c in bucket_cols}
+            kseg = kpis_for(sub.index)
+            lifts = {
+                "dpd60_pp": round(kseg["dpd60_rate"] - base["dpd60_rate"], 2),
+                "retencion_parcial_pp": round(kseg["retencion_parcial_pct"] - base["retencion_parcial_pct"], 2),
+                "desafiliacion_pp": round(kseg["desafiliacion_mensual_pct"] - base["desafiliacion_mensual_pct"], 2),
+                "p90_retraso_pp": round(kseg["p90_retraso_dias"] - base["p90_retraso_dias"], 2)
+            }
+            tipo = None
+            if eje == "DPD60":
+                if lifts["dpd60_pp"] <= cfg.umbral_dpd60_cumplidor_pp: tipo = "Cumplidor"
+                elif lifts["dpd60_pp"] >= cfg.umbral_dpd60_alerta_pp: tipo = "Alerta"
+            elif eje == "PAGOS_INCOMPLETOS":
+                segv = kseg["retencion_parcial_pct"]; basev = base["retencion_parcial_pct"]
+                if basev > 0:
+                    if segv <= basev * cfg.umbral_ret_cumplidor_x: tipo = "Cumplidor"
+                    elif segv >= basev * cfg.umbral_ret_alerta_x: tipo = "Alerta"
+            elif eje == "DESAFILIACION":
+                segv = kseg["desafiliacion_mensual_pct"]; basev = base["desafiliacion_mensual_pct"]
+                if basev > 0:
+                    if segv <= basev * cfg.umbral_baja_cumplidor_x: tipo = "Cumplidor"
+                    elif segv >= basev * cfg.umbral_baja_alerta_x: tipo = "Alerta"
+            if tipo is None:
+                continue
+            conf = "Alta" if kseg["n"] >= 100 else ("Media" if kseg["n"] >= 50 else "Baja")
+            pockets.append({
+                "eje_dominante": eje,
+                "tipo": tipo,
+                "rule_readable": rule,
+                "support_n": int(kseg["n"]),
+                "kpis_segmento": {k:v for k,v in kseg.items() if k!="n"},
+                "lifts": lifts,
+                "confianza": conf
+            })
+
+    def impact_score(p):
+        if p["eje_dominante"] == "DPD60":
+            lift = abs(p["lifts"]["dpd60_pp"])
+        elif p["eje_dominante"] == "PAGOS_INCOMPLETOS":
+            seg = p["kpis_segmento"]["retencion_parcial_pct"]; basev = base["retencion_parcial_pct"]
+            lift = abs(seg/basev - 1.0) * 10 if basev > 0 else 0
+        else:
+            seg = p["kpis_segmento"]["desafiliacion_mensual_pct"]; basev = base["desafiliacion_mensual_pct"]
+            lift = abs(seg/basev - 1.0) * 10 if basev > 0 else 0
+        return lift * math.log(1 + p["support_n"])
+
+    cump = [p for p in pockets if p["tipo"]=="Cumplidor"]
+    aler = [p for p in pockets if p["tipo"]=="Alerta"]
+    cump = sorted(cump, key=impact_score, reverse=True)[:cfg.publicar_top_k]
+    aler = sorted(aler, key=impact_score, reverse=True)[:cfg.publicar_top_k]
+    return cump + aler
+
+def run_mtcc(panel: pd.DataFrame, cfg: MTCCConfig, mes_publicacion: Optional[str]=None) -> Dict[str, Dict[str,Any]]:
+    df0 = panel.copy()
+    if not np.issubdtype(df0["mes"].dtype, np.datetime64):
+        df0["mes"] = pd.to_datetime(df0["mes"])
+    if mes_publicacion is None:
+        mes_publicacion = df0["mes"].max().strftime("%Y-%m-%d")
+    cutoff = pd.to_datetime(mes_publicacion) - pd.DateOffset(months=cfg.historia_meses)
+    df0 = df0[df0["mes"] > cutoff].copy()
+
+    df1 = compute_future_labels(df0, cfg)
+    df1 = build_buckets(df1)
+
+    out_by_conv = {}
+    for conv, g in df1.groupby("convenio_id"):
+        base = base_kpis(g)
+        try:
+            bolsillos = pockets_via_tree(g, base, cfg)
+        except ValueError:
+            bolsillos = []
+        mtcc = {
+            "colectivo_id": conv,
+            "mes_publicacion": mes_publicacion,
+            "base_kpis": base,
+            "bolsillos": bolsillos
+        }
+        out_by_conv[conv] = mtcc
+    return out_by_conv
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: analyze_results.py
+📁 RUTA: src\scripts\analyze_results.py
+📊 TAMAÑO: 5,361 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 128
+================================================================================
+"""
+Analizador de resultados MTCC
+Proporciona un resumen claro de los bolsillos generados por convenio.
+"""
+
+import json
+import pandas as pd
+from pathlib import Path
+import argparse
+
+def analyze_mtcc_results(output_dir="outputs"):
+    """Analiza los resultados de MTCC y genera un resumen"""
+    
+    output_path = Path(output_dir)
+    results_files = list(output_path.glob("mtcc_*.json"))
+    
+    if not results_files:
+        print("❌ No se encontraron archivos de resultados en", output_dir)
+        return
+    
+    print("🔍 ANÁLISIS DE RESULTADOS MTCC")
+    print("=" * 50)
+    
+    all_bolsillos = []
+    
+    for file_path in results_files:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        
+        convenio = data['colectivo_id']
+        base_kpis = data['base_kpis']
+        bolsillos = data['bolsillos']
+        
+        print(f"\n📊 CONVENIO: {convenio}")
+        print("-" * 30)
+        print(f"📈 KPIs Base:")
+        print(f"   • DPD60 Rate: {base_kpis['dpd60_rate']:.1f}%")
+        print(f"   • Retención Parcial: {base_kpis['retencion_parcial_pct']:.1f}%")
+        print(f"   • Desafiliación: {base_kpis['desafiliacion_mensual_pct']:.1f}%")
+        print(f"   • Puntualidad: {base_kpis['puntualidad_deposito_pct']:.1f}%")
+        
+        print(f"\n🎯 Bolsillos encontrados: {len(bolsillos)}")
+        
+        cumplidores = [b for b in bolsillos if b['tipo'] == 'Cumplidor']
+        alertas = [b for b in bolsillos if b['tipo'] == 'Alerta']
+        
+        print(f"   ✅ Cumplidores: {len(cumplidores)}")
+        print(f"   ⚠️  Alertas: {len(alertas)}")
+        
+        # Mostrar top cumplidores
+        if cumplidores:
+            print(f"\n🏆 TOP CUMPLIDORES:")
+            for i, bolsillo in enumerate(cumplidores[:3], 1):
+                rule = bolsillo['rule_readable']
+                lifts = bolsillo['lifts']
+                support = bolsillo['support_n']
+                confianza = bolsillo['confianza']
+                
+                print(f"   {i}. {rule['edad_bucket']} años, {rule['puesto']}, {rule['zona']}")
+                print(f"      📊 Soporte: {support} | Confianza: {confianza}")
+                print(f"      📈 Mejoras: DPD60 {lifts['dpd60_pp']:+.1f}pp, Retención {lifts['retencion_parcial_pp']:+.1f}pp")
+                print()
+        
+        # Mostrar top alertas
+        if alertas:
+            print(f"🚨 TOP ALERTAS:")
+            for i, bolsillo in enumerate(alertas[:3], 1):
+                rule = bolsillo['rule_readable']
+                lifts = bolsillo['lifts']
+                support = bolsillo['support_n']
+                confianza = bolsillo['confianza']
+                
+                print(f"   {i}. {rule['edad_bucket']} años, {rule['puesto']}, {rule['zona']}")
+                print(f"      📊 Soporte: {support} | Confianza: {confianza}")
+                print(f"      📈 Riesgos: DPD60 {lifts['dpd60_pp']:+.1f}pp, Retención {lifts['retencion_parcial_pp']:+.1f}pp")
+                print()
+        
+        # Agregar a lista general
+        for bolsillo in bolsillos:
+            bolsillo['convenio'] = convenio
+            all_bolsillos.append(bolsillo)
+    
+    # Resumen general
+    print("\n" + "=" * 50)
+    print("📋 RESUMEN GENERAL")
+    print("=" * 50)
+    
+    df_bolsillos = pd.DataFrame(all_bolsillos)
+    
+    if not df_bolsillos.empty:
+        print(f"📊 Total de bolsillos generados: {len(df_bolsillos)}")
+        print(f"✅ Cumplidores: {len(df_bolsillos[df_bolsillos['tipo'] == 'Cumplidor'])}")
+        print(f"⚠️  Alertas: {len(df_bolsillos[df_bolsillos['tipo'] == 'Alerta'])}")
+        
+        print(f"\n📈 Ejes dominantes:")
+        eje_counts = df_bolsillos['eje_dominante'].value_counts()
+        for eje, count in eje_counts.items():
+            print(f"   • {eje}: {count} bolsillos")
+        
+        print(f"\n🎯 Confianza de los bolsillos:")
+        confianza_counts = df_bolsillos['confianza'].value_counts()
+        for conf, count in confianza_counts.items():
+            print(f"   • {conf}: {count} bolsillos")
+        
+        # Top reglas más comunes
+        print(f"\n🔍 Patrones más comunes:")
+        if 'rule_readable' in df_bolsillos.columns:
+            # Analizar patrones en las reglas
+            patrones_edad = df_bolsillos['rule_readable'].apply(lambda x: x.get('edad_bucket', '')).value_counts()
+            patrones_puesto = df_bolsillos['rule_readable'].apply(lambda x: x.get('puesto', '')).value_counts()
+            
+            print(f"   📅 Edades más frecuentes:")
+            for edad, count in patrones_edad.head(3).items():
+                print(f"      • {edad}: {count} bolsillos")
+            
+            print(f"   💼 Puestos más frecuentes:")
+            for puesto, count in patrones_puesto.head(3).items():
+                print(f"      • {puesto}: {count} bolsillos")
+
+def main():
+    parser = argparse.ArgumentParser(description='Analiza resultados de MTCC')
+    parser.add_argument('--output_dir', default='outputs', help='Directorio con los resultados')
+    args = parser.parse_args()
+    
+    analyze_mtcc_results(args.output_dir)
+
+if __name__ == "__main__":
+    main()
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: generate_synthetic_data.py
+📁 RUTA: src\scripts\generate_synthetic_data.py
+📊 TAMAÑO: 8,275 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 223
+================================================================================
+"""
+Generador de datos sintéticos para MTCC
+Crea un dataset realista con múltiples convenios, patrones de comportamiento
+y suficiente variabilidad para generar bolsillos significativos.
+"""
+
+import pandas as pd
+import numpy as np
+from datetime import datetime, timedelta
+import random
+from pathlib import Path
+
+# Configuración de la semilla para reproducibilidad
+np.random.seed(42)
+random.seed(42)
+
+def generate_synthetic_panel():
+    """Genera un panel sintético de datos de créditos"""
+    
+    # Configuración del dataset
+    n_convenios = 5
+    n_creditos_por_convenio = 200
+    meses_historia = 24  # 2 años de historia
+    fecha_inicio = datetime(2023, 1, 1)
+    
+    # Definir convenios con características diferentes
+    convenios = {
+        'COBATAB': {
+            'tipo': 'gobierno',
+            'riesgo_base': 0.15,
+            'tamaño_promedio': 12000,
+            'perfil_edad': 'adulto_mayor'
+        },
+        'EMPRESA_X': {
+            'tipo': 'privado',
+            'riesgo_base': 0.25,
+            'tamaño_promedio': 8000,
+            'perfil_edad': 'joven'
+        },
+        'SINDICATO_Y': {
+            'tipo': 'sindicato',
+            'riesgo_base': 0.20,
+            'tamaño_promedio': 15000,
+            'perfil_edad': 'adulto'
+        },
+        'COOPERATIVA_Z': {
+            'tipo': 'cooperativa',
+            'riesgo_base': 0.18,
+            'tamaño_promedio': 10000,
+            'perfil_edad': 'adulto'
+        },
+        'FONDO_W': {
+            'tipo': 'fondo',
+            'riesgo_base': 0.22,
+            'tamaño_promedio': 6000,
+            'perfil_edad': 'joven'
+        }
+    }
+    
+    all_data = []
+    credito_id_counter = 1
+    
+    for convenio_id, config in convenios.items():
+        print(f"Generando datos para {convenio_id}...")
+        
+        for credito_id in range(1, n_creditos_por_convenio + 1):
+            # Generar perfil del crédito
+            perfil = generate_credito_profile(config, credito_id)
+            
+            # Generar historial mensual
+            for mes_offset in range(meses_historia):
+                fecha_mes = fecha_inicio + timedelta(days=30 * mes_offset)
+                
+                # Simular evolución del crédito
+                evolucion = simulate_credito_evolution(perfil, mes_offset, config)
+                
+                registro = {
+                    'convenio_id': convenio_id,
+                    'credito_id': credito_id,
+                    'mes': fecha_mes.strftime('%Y-%m-%d'),
+                    'edad': perfil['edad'] + (mes_offset // 12),  # Envejecimiento
+                    'antig_meses': perfil['antig_meses'] + mes_offset,
+                    'ingreso_mensual': perfil['ingreso_mensual'] * (1 + np.random.normal(0, 0.05)),
+                    'cuota_mensual': perfil['cuota_mensual'] * (1 + np.random.normal(0, 0.02)),
+                    'contrato': perfil['contrato'],
+                    'puesto': perfil['puesto'],
+                    'zona': perfil['zona'],
+                    'prioridades': perfil['prioridades'],
+                    'contacto': perfil['contacto'],
+                    'domicilio_verificado': perfil['domicilio_verificado'],
+                    'dias_atraso_max_mes': evolucion['dias_atraso'],
+                    'monto_retenido': perfil['cuota_mensual'] * (1 + np.random.normal(0, 0.01)),
+                    'monto_remesado': evolucion['monto_remesado'],
+                    'baja_flag': evolucion['baja_flag']
+                }
+                
+                all_data.append(registro)
+    
+    return pd.DataFrame(all_data)
+
+def generate_credito_profile(config, credito_id):
+    """Genera el perfil base de un crédito"""
+    
+    # Opciones para variables categóricas
+    contratos = ['base', 'interino', 'temporal', 'honorarios']
+    puestos = ['Operativo', 'Administrativo', 'Supervisor', 'Gerencial', 'Directivo']
+    zonas = ['Norte', 'Sur', 'Centro', 'Oriente', 'Poniente']
+    prioridades = ['si', 'no']
+    contactos = ['0/3', '1/3', '2/3', '3/3']
+    domicilios = ['si', 'no']
+    
+    # Edad basada en el perfil del convenio
+    if config['perfil_edad'] == 'joven':
+        edad = np.random.randint(22, 35)
+    elif config['perfil_edad'] == 'adulto':
+        edad = np.random.randint(30, 50)
+    else:  # adulto_mayor
+        edad = np.random.randint(45, 65)
+    
+    # Antigüedad (meses)
+    antig_meses = np.random.randint(1, 120)
+    
+    # Ingreso mensual con variabilidad
+    ingreso_base = config['tamaño_promedio'] * np.random.uniform(0.7, 1.3)
+    ingreso_mensual = max(8000, ingreso_base)
+    
+    # Cuota mensual (15-35% del ingreso)
+    cuota_ratio = np.random.uniform(0.15, 0.35)
+    cuota_mensual = ingreso_mensual * cuota_ratio
+    
+    # Variables categóricas con sesgos según el convenio
+    contrato = np.random.choice(contratos, p=[0.6, 0.2, 0.15, 0.05])
+    puesto = np.random.choice(puestos, p=[0.4, 0.3, 0.2, 0.08, 0.02])
+    zona = np.random.choice(zonas)
+    prioridades = np.random.choice(prioridades, p=[0.3, 0.7])
+    contacto = np.random.choice(contactos, p=[0.1, 0.2, 0.3, 0.4])
+    domicilio_verificado = np.random.choice(domicilios, p=[0.8, 0.2])
+    
+    return {
+        'edad': edad,
+        'antig_meses': antig_meses,
+        'ingreso_mensual': ingreso_mensual,
+        'cuota_mensual': cuota_mensual,
+        'contrato': contrato,
+        'puesto': puesto,
+        'zona': zona,
+        'prioridades': prioridades,
+        'contacto': contacto,
+        'domicilio_verificado': domicilio_verificado
+    }
+
+def simulate_credito_evolution(perfil, mes_offset, config):
+    """Simula la evolución mensual de un crédito"""
+    
+    # Probabilidad base de problemas según el convenio
+    prob_dpd60 = config['riesgo_base']
+    prob_baja = config['riesgo_base'] * 0.1
+    
+    # Factores de riesgo según características del perfil
+    riesgo_edad = 1.2 if perfil['edad'] < 25 or perfil['edad'] > 60 else 1.0
+    riesgo_antig = 1.5 if perfil['antig_meses'] < 6 else 1.0
+    riesgo_cuota = 1.3 if (perfil['cuota_mensual'] / perfil['ingreso_mensual']) > 0.3 else 1.0
+    riesgo_contacto = 1.4 if perfil['contacto'] in ['0/3', '1/3'] else 1.0
+    riesgo_domicilio = 1.2 if perfil['domicilio_verificado'] == 'no' else 1.0
+    
+    # Riesgo combinado
+    riesgo_total = prob_dpd60 * riesgo_edad * riesgo_antig * riesgo_cuota * riesgo_contacto * riesgo_domicilio
+    
+    # Simular DPD60
+    if np.random.random() < riesgo_total:
+        dias_atraso = np.random.randint(60, 120)
+    else:
+        dias_atraso = np.random.randint(0, 30)
+    
+    # Simular pago incompleto
+    if dias_atraso > 30:
+        monto_remesado = perfil['cuota_mensual'] * np.random.uniform(0.7, 0.95)
+    else:
+        monto_remesado = perfil['cuota_mensual'] * np.random.uniform(0.95, 1.05)
+    
+    # Simular baja
+    if np.random.random() < prob_baja * riesgo_total:
+        baja_flag = 1
+    else:
+        baja_flag = 0
+    
+    return {
+        'dias_atraso': dias_atraso,
+        'monto_remesado': monto_remesado,
+        'baja_flag': baja_flag
+    }
+
+def main():
+    """Función principal para generar y guardar los datos"""
+    print("Generando dataset sintético para MTCC...")
+    
+    # Generar datos
+    df = generate_synthetic_panel()
+    
+    # Guardar en archivo CSV
+    output_path = Path("src/data/synthetic_panel_large.csv")
+    df.to_csv(output_path, index=False)
+    
+    print(f"✅ Dataset generado exitosamente!")
+    print(f"📊 Filas generadas: {len(df):,}")
+    print(f"🏢 Convenios: {df['convenio_id'].nunique()}")
+    print(f"💳 Créditos únicos: {df['credito_id'].nunique()}")
+    print(f"📅 Rango de fechas: {df['mes'].min()} a {df['mes'].max()}")
+    print(f"💾 Guardado en: {output_path}")
+    
+    # Mostrar estadísticas por convenio
+    print("\n📈 Estadísticas por convenio:")
+    stats = df.groupby('convenio_id').agg({
+        'credito_id': 'nunique',
+        'dias_atraso_max_mes': ['mean', 'max'],
+        'baja_flag': 'sum'
+    }).round(2)
+    print(stats)
+    
+    return df
+
+if __name__ == "__main__":
+    df = main()
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: run_mtcc.py
+📁 RUTA: src\scripts\run_mtcc.py
+📊 TAMAÑO: 1,439 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 41
+================================================================================
+# --- bootstrap correcto: agrega <repo>/src al sys.path ---
+from pathlib import Path
+import sys
+THIS_DIR = Path(__file__).resolve()
+REPO_ROOT = THIS_DIR.parents[1]      # <-- sube a <repo>/src
+SRC_DIR = REPO_ROOT                  # aquí ya estamos en <repo>/src
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+# ----------------------------------------------------------
+
+import argparse, json
+import pandas as pd
+import yaml
+from mtcc.pipeline import MTCCConfig, run_mtcc
+
+
+def load_cfg(path):
+    if not path: return MTCCConfig()
+    with open(path, "r") as f:
+        y = yaml.safe_load(f)
+    return MTCCConfig(**y)
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input", required=True)
+    ap.add_argument("--output_dir", required=True)
+    ap.add_argument("--config", default="src/config/mtcc_config.yaml")
+    ap.add_argument("--mes_publicacion")
+    args = ap.parse_args()
+
+    df = pd.read_csv(args.input)
+    cfg = load_cfg(args.config)
+    results = run_mtcc(df, cfg, mes_publicacion=args.mes_publicacion)
+
+    import os
+    os.makedirs(args.output_dir, exist_ok=True)
+    for conv, mtcc in results.items():
+        out = f"{args.output_dir}/mtcc_{conv}.json"
+        with open(out, "w") as f:
+            json.dump(mtcc, f, indent=2, ensure_ascii=False)
+        print(f"Escrito: {out}  (bolsillos={len(mtcc['bolsillos'])})")
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: test_smoke.py
+📁 RUTA: src\tests\test_smoke.py
+📊 TAMAÑO: 1,090 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 13
+================================================================================
+import pandas as pd
+from mtcc.pipeline import MTCCConfig, run_mtcc
+
+def test_run_smoke():
+    # panel mini (dos meses, dos créditos); solo prueba que no truene
+    df = pd.DataFrame([
+        {"convenio_id":"COBATAB","credito_id":1,"mes":"2025-01-01","edad":46,"antig_meses":72,"ingreso_mensual":45000,"cuota_mensual":9000,"contrato":"base","puesto":"Operativo","zona":"Centro","prioridades":"no","contacto":"3/3","domicilio_verificado":"si","dias_atraso_max_mes":0,"monto_retenido":9000,"monto_remesado":9000,"baja_flag":0},
+        {"convenio_id":"COBATAB","credito_id":1,"mes":"2025-02-01","edad":46,"antig_meses":73,"ingreso_mensual":45000,"cuota_mensual":9000,"contrato":"base","puesto":"Operativo","zona":"Centro","prioridades":"no","contacto":"3/3","domicilio_verificado":"si","dias_atraso_max_mes":60,"monto_retenido":9000,"monto_remesado":8550,"baja_flag":0},
+    ])
+    cfg = MTCCConfig(historia_meses=18, min_hoja=50, soporte_min_abs=50)
+    out = run_mtcc(df, cfg, mes_publicacion="2025-02-01")
+    assert "COBATAB" in out
+    assert "base_kpis" in out["COBATAB"]
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: .gitignore
+📁 RUTA: src\.gitignore
+📊 TAMAÑO: 158 bytes
+🏷️  TIPO: Other
+📏 LÍNEAS: 13
+================================================================================
+# python
+__pycache__/
+*.pyc
+.venv/
+env/
+.venv*/
+.ipynb_checkpoints/
+
+# data outputs
+data/**/*.parquet
+data/**/*.feather
+data/**/*.jsonl
+outputs/
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: README.md
+📁 RUTA: src\README.md
+📊 TAMAÑO: 544 bytes
+🏷️  TIPO: Markdown
+📏 LÍNEAS: 10
+================================================================================
+# MTCC (Mapa Trimestral de Comportamiento por Convenio)
+
+Pipeline que transforma un **panel mensual crudo** (crédito × mes) en:
+- **KPIs base del convenio** y
+- hasta **Top 3 “Cumplidores”** y **Top 3 “Alertas”** (subgrupos con reglas simples).
+
+Estos “bolsillos” (subgrupos) son **reglas legibles** (edad/antigüedad/ingreso/contrato/puesto/zona/prioridades/contacto/domicilio/couta%) con **lifts**, **tamaño** y **confianza**, listos para que un LLM los use al evaluar un solicitante.
+
+## Requisitos
+`python >= 3.10`
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: requirements.txt
+📁 RUTA: src\requirements.txt
+📊 TAMAÑO: 58 bytes
+🏷️  TIPO: Text
+📏 LÍNEAS: 4
+================================================================================
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+PyYAML>=6.0
+
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: explore_project.py
+📁 RUTA: explore_project.py
+📊 TAMAÑO: 10,865 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 250
+================================================================================
+#!/usr/bin/env python3
+"""
+Script para explorar la estructura completa del proyecto Analisis_convenio
+Muestra todas las carpetas, archivos y sus contenidos de manera organizada.
+"""
+
+import os
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+import mimetypes
+
+class ProjectExplorer:
+    def __init__(self, root_path: str = "."):
+        self.root_path = Path(root_path).resolve()
+        self.ignored_dirs = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
+        self.ignored_files = {'.DS_Store', 'Thumbs.db'}
+        self.max_file_size = 1024 * 1024  # 1MB límite para mostrar contenido completo
+        
+    def get_file_type(self, file_path: Path) -> str:
+        """Determina el tipo de archivo basado en su extensión"""
+        suffix = file_path.suffix.lower()
+        if suffix in ['.py']:
+            return 'Python'
+        elif suffix in ['.md']:
+            return 'Markdown'
+        elif suffix in ['.yaml', '.yml']:
+            return 'YAML'
+        elif suffix in ['.csv']:
+            return 'CSV'
+        elif suffix in ['.txt']:
+            return 'Text'
+        elif suffix in ['.json']:
+            return 'JSON'
+        elif suffix in ['.xml']:
+            return 'XML'
+        elif suffix in ['.html', '.htm']:
+            return 'HTML'
+        elif suffix in ['.css']:
+            return 'CSS'
+        elif suffix in ['.js']:
+            return 'JavaScript'
+        elif suffix in ['.sql']:
+            return 'SQL'
+        else:
+            return 'Other'
+    
+    def should_ignore(self, path: Path) -> bool:
+        """Determina si un archivo o carpeta debe ser ignorado"""
+        if path.name in self.ignored_dirs:
+            return True
+        if path.name in self.ignored_files:
+            return True
+        return False
+    
+    def get_file_content(self, file_path: Path) -> Tuple[str, str]:
+        """Lee el contenido de un archivo si es posible y apropiado"""
+        try:
+            # Verificar tamaño del archivo
+            file_size = file_path.stat().st_size
+            if file_size > self.max_file_size:
+                return f"[Archivo demasiado grande: {file_size:,} bytes]", "Large File"
+            
+            # Intentar leer como texto
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                content = f.read()
+                return content, "Text"
+                
+        except Exception as e:
+            return f"[Error al leer archivo: {str(e)}]", "Error"
+    
+    def explore_directory(self, directory: Path, level: int = 0) -> Dict:
+        """Explora recursivamente un directorio y retorna su estructura"""
+        result = {
+            'type': 'directory',
+            'name': directory.name,
+            'path': str(directory.relative_to(self.root_path)),
+            'children': []
+        }
+        
+        try:
+            items = sorted(directory.iterdir(), key=lambda x: (x.is_file(), x.name.lower()))
+            
+            for item in items:
+                if self.should_ignore(item):
+                    continue
+                    
+                if item.is_dir():
+                    child_result = self.explore_directory(item, level + 1)
+                    result['children'].append(child_result)
+                else:
+                    file_type = self.get_file_type(item)
+                    content, content_type = self.get_file_content(item)
+                    
+                    file_info = {
+                        'type': 'file',
+                        'name': item.name,
+                        'path': str(item.relative_to(self.root_path)),
+                        'size': item.stat().st_size,
+                        'file_type': file_type,
+                        'content': content,
+                        'content_type': content_type,
+                        'line_count': len(content.splitlines()) if content_type == "Text" else 0
+                    }
+                    result['children'].append(file_info)
+                    
+        except PermissionError:
+            result['error'] = "Permiso denegado"
+        except Exception as e:
+            result['error'] = str(e)
+            
+        return result
+    
+    def print_structure(self, structure: Dict, level: int = 0, max_level: int = None):
+        """Imprime la estructura del proyecto de manera formateada"""
+        indent = "  " * level
+        
+        if structure['type'] == 'directory':
+            print(f"{indent}📁 {structure['name']}/")
+            if max_level is None or level < max_level:
+                for child in structure['children']:
+                    self.print_structure(child, level + 1, max_level)
+        else:
+            file_info = structure
+            size_str = f"({file_info['size']:,} bytes)"
+            type_str = f"[{file_info['file_type']}]"
+            lines_str = f"({file_info['line_count']} líneas)" if file_info['line_count'] > 0 else ""
+            
+            print(f"{indent}📄 {file_info['name']} {size_str} {type_str} {lines_str}")
+    
+    def print_content(self, structure: Dict, level: int = 0, show_content: bool = True):
+        """Imprime el contenido de los archivos"""
+        if structure['type'] == 'directory':
+            for child in structure['children']:
+                self.print_content(child, level + 1, show_content)
+        else:
+            file_info = structure
+            print(f"\n{'='*80}")
+            print(f"📄 ARCHIVO: {file_info['name']}")
+            print(f"📁 RUTA: {file_info['path']}")
+            print(f"📊 TAMAÑO: {file_info['size']:,} bytes")
+            print(f"🏷️  TIPO: {file_info['file_type']}")
+            print(f"📏 LÍNEAS: {file_info['line_count']}")
+            print(f"{'='*80}")
+            
+            if show_content and file_info['content_type'] == "Text" and file_info['content']:
+                print(file_info['content'])
+            elif file_info['content_type'] == "Large File":
+                print(file_info['content'])
+            elif file_info['content_type'] == "Error":
+                print(file_info['content'])
+            else:
+                print("[Archivo binario - contenido no mostrado]")
+            
+            print(f"{'='*80}\n")
+    
+    def generate_report(self, output_file: str = None):
+        """Genera un reporte completo del proyecto"""
+        print("🔍 Explorando proyecto...")
+        structure = self.explore_directory(self.root_path)
+        
+        print(f"\n📋 ESTRUCTURA DEL PROYECTO: {self.root_path.name}")
+        print("="*80)
+        self.print_structure(structure)
+        
+        print(f"\n📄 CONTENIDO DE ARCHIVOS:")
+        print("="*80)
+        self.print_content(structure)
+        
+        # Guardar reporte en archivo si se especifica
+        if output_file:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                f.write(f"REPORTE DEL PROYECTO: {self.root_path.name}\n")
+                f.write("="*80 + "\n\n")
+                f.write("ESTRUCTURA:\n")
+                self._write_structure_to_file(f, structure)
+                f.write("\n\nCONTENIDO DE ARCHIVOS:\n")
+                self._write_content_to_file(f, structure)
+            print(f"\n💾 Reporte guardado en: {output_file}")
+    
+    def _write_structure_to_file(self, file_handle, structure: Dict, level: int = 0):
+        """Escribe la estructura en un archivo"""
+        indent = "  " * level
+        
+        if structure['type'] == 'directory':
+            file_handle.write(f"{indent}📁 {structure['name']}/\n")
+            for child in structure['children']:
+                self._write_structure_to_file(file_handle, child, level + 1)
+        else:
+            file_info = structure
+            size_str = f"({file_info['size']:,} bytes)"
+            type_str = f"[{file_info['file_type']}]"
+            lines_str = f"({file_info['line_count']} líneas)" if file_info['line_count'] > 0 else ""
+            file_handle.write(f"{indent}📄 {file_info['name']} {size_str} {type_str} {lines_str}\n")
+    
+    def _write_content_to_file(self, file_handle, structure: Dict):
+        """Escribe el contenido de archivos en un archivo"""
+        if structure['type'] == 'directory':
+            for child in structure['children']:
+                self._write_content_to_file(file_handle, child)
+        else:
+            file_info = structure
+            file_handle.write(f"\n{'='*80}\n")
+            file_handle.write(f"📄 ARCHIVO: {file_info['name']}\n")
+            file_handle.write(f"📁 RUTA: {file_info['path']}\n")
+            file_handle.write(f"📊 TAMAÑO: {file_info['size']:,} bytes\n")
+            file_handle.write(f"🏷️  TIPO: {file_info['file_type']}\n")
+            file_handle.write(f"📏 LÍNEAS: {file_info['line_count']}\n")
+            file_handle.write(f"{'='*80}\n")
+            
+            if file_info['content_type'] == "Text" and file_info['content']:
+                file_handle.write(file_info['content'])
+            elif file_info['content_type'] == "Large File":
+                file_handle.write(file_info['content'])
+            elif file_info['content_type'] == "Error":
+                file_handle.write(file_info['content'])
+            else:
+                file_handle.write("[Archivo binario - contenido no mostrado]")
+            
+            file_handle.write(f"\n{'='*80}\n\n")
+
+def main():
+    """Función principal"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='Explora la estructura completa de un proyecto')
+    parser.add_argument('path', nargs='?', default='.', 
+                       help='Ruta del proyecto a explorar (por defecto: directorio actual)')
+    parser.add_argument('--output', '-o', 
+                       help='Archivo donde guardar el reporte completo')
+    parser.add_argument('--structure-only', '-s', action='store_true',
+                       help='Mostrar solo la estructura, sin contenido de archivos')
+    parser.add_argument('--max-level', '-l', type=int,
+                       help='Nivel máximo de profundidad para mostrar estructura')
+    
+    args = parser.parse_args()
+    
+    explorer = ProjectExplorer(args.path)
+    
+    if args.structure_only:
+        print("🔍 Explorando estructura del proyecto...")
+        structure = explorer.explore_directory(explorer.root_path)
+        print(f"\n📋 ESTRUCTURA DEL PROYECTO: {explorer.root_path.name}")
+        print("="*80)
+        explorer.print_structure(structure, max_level=args.max_level)
+    else:
+        explorer.generate_report(args.output)
+
+if __name__ == "__main__":
+    main()
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: explore_simple.py
+📁 RUTA: explore_simple.py
+📊 TAMAÑO: 5,875 bytes
+🏷️  TIPO: Python
+📏 LÍNEAS: 152
+================================================================================
+#!/usr/bin/env python3
+"""
+Script simple para explorar la estructura completa del proyecto Analisis_convenio
+"""
+
+import os
+from pathlib import Path
+
+def explorar_proyecto(directorio=".", mostrar_contenido=True, guardar_reporte=False):
+    """
+    Explora completamente un directorio y muestra toda su estructura y contenido
+    
+    Args:
+        directorio (str): Directorio a explorar
+        mostrar_contenido (bool): Si mostrar el contenido de los archivos
+        guardar_reporte (bool): Si guardar el reporte en un archivo
+    """
+    
+    # Directorios y archivos a ignorar
+    ignorar_dirs = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
+    ignorar_archivos = {'.DS_Store', 'Thumbs.db'}
+    
+    def es_ignorado(path):
+        return path.name in ignorar_dirs or path.name in ignorar_archivos
+    
+    def obtener_tipo_archivo(archivo):
+        extension = archivo.suffix.lower()
+        tipos = {
+            '.py': 'Python',
+            '.md': 'Markdown', 
+            '.yaml': 'YAML',
+            '.yml': 'YAML',
+            '.csv': 'CSV',
+            '.txt': 'Texto',
+            '.json': 'JSON',
+            '.xml': 'XML',
+            '.html': 'HTML',
+            '.css': 'CSS',
+            '.js': 'JavaScript',
+            '.sql': 'SQL'
+        }
+        return tipos.get(extension, 'Otro')
+    
+    def leer_contenido(archivo):
+        try:
+            # Verificar tamaño (límite de 1MB)
+            if archivo.stat().st_size > 1024 * 1024:
+                return f"[Archivo muy grande: {archivo.stat().st_size:,} bytes]"
+            
+            with open(archivo, 'r', encoding='utf-8', errors='ignore') as f:
+                return f.read()
+        except Exception as e:
+            return f"[Error al leer: {str(e)}]"
+    
+    def explorar_directorio(directorio_actual, nivel=0):
+        """Explora recursivamente un directorio"""
+        resultado = []
+        indentacion = "  " * nivel
+        
+        try:
+            # Ordenar: directorios primero, luego archivos
+            items = sorted(directorio_actual.iterdir(), 
+                         key=lambda x: (x.is_file(), x.name.lower()))
+            
+            for item in items:
+                if es_ignorado(item):
+                    continue
+                
+                if item.is_dir():
+                    resultado.append(f"{indentacion}📁 {item.name}/")
+                    resultado.extend(explorar_directorio(item, nivel + 1))
+                else:
+                    tipo = obtener_tipo_archivo(item)
+                    tamaño = item.stat().st_size
+                    resultado.append(f"{indentacion}📄 {item.name} ({tamaño:,} bytes) [{tipo}]")
+                    
+                    if mostrar_contenido:
+                        contenido = leer_contenido(item)
+                        if contenido and not contenido.startswith("[Archivo muy grande"):
+                            lineas = contenido.splitlines()
+                            resultado.append(f"{indentacion}   └─ Contenido ({len(lineas)} líneas):")
+                            resultado.append(f"{indentacion}   {'─' * 60}")
+                            for linea in lineas:
+                                resultado.append(f"{indentacion}   │ {linea}")
+                            resultado.append(f"{indentacion}   {'─' * 60}")
+                        elif contenido.startswith("[Archivo muy grande"):
+                            resultado.append(f"{indentacion}   └─ {contenido}")
+                        
+        except PermissionError:
+            resultado.append(f"{indentacion}❌ Permiso denegado")
+        except Exception as e:
+            resultado.append(f"{indentacion}❌ Error: {str(e)}")
+        
+        return resultado
+    
+    # Comenzar exploración
+    directorio_path = Path(directorio).resolve()
+    
+    print("🔍 EXPLORANDO PROYECTO...")
+    print(f"📁 Directorio raíz: {directorio_path}")
+    print("=" * 80)
+    
+    # Explorar estructura
+    estructura = explorar_directorio(directorio_path)
+    
+    # Mostrar resultados
+    for linea in estructura:
+        print(linea)
+    
+    # Guardar reporte si se solicita
+    if guardar_reporte:
+        archivo_reporte = f"reporte_proyecto_{directorio_path.name}.txt"
+        with open(archivo_reporte, 'w', encoding='utf-8') as f:
+            f.write(f"REPORTE DEL PROYECTO: {directorio_path.name}\n")
+            f.write("=" * 80 + "\n")
+            f.write(f"Directorio raíz: {directorio_path}\n")
+            f.write("=" * 80 + "\n\n")
+            for linea in estructura:
+                f.write(linea + "\n")
+        
+        print(f"\n💾 Reporte guardado en: {archivo_reporte}")
+
+def main():
+    """Función principal con opciones"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(
+        description='Explora completamente la estructura de un proyecto'
+    )
+    parser.add_argument('directorio', nargs='?', default='.', 
+                       help='Directorio a explorar (por defecto: directorio actual)')
+    parser.add_argument('--sin-contenido', action='store_true',
+                       help='Mostrar solo estructura, sin contenido de archivos')
+    parser.add_argument('--guardar', action='store_true',
+                       help='Guardar reporte completo en archivo')
+    
+    args = parser.parse_args()
+    
+    explorar_proyecto(
+        directorio=args.directorio,
+        mostrar_contenido=not args.sin_contenido,
+        guardar_reporte=args.guardar
+    )
+
+if __name__ == "__main__":
+    # Ejecutar directamente si no hay argumentos
+    import sys
+    if len(sys.argv) == 1:
+        print("🚀 Explorando proyecto Analisis_convenio...")
+        explorar_proyecto()
+    else:
+        main()
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: pyproject.toml
+📁 RUTA: pyproject.toml
+📊 TAMAÑO: 307 bytes
+🏷️  TIPO: Other
+📏 LÍNEAS: 17
+================================================================================
+﻿[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mtcc"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "numpy>=1.24",
+  "scikit-learn>=1.3",
+  "PyYAML>=6.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+================================================================================
+
+
+================================================================================
+📄 ARCHIVO: reporte.txt
+📁 RUTA: reporte.txt
+📊 TAMAÑO: 39,455 bytes
+🏷️  TIPO: Text
+📏 LÍNEAS: 955
+================================================================================
+REPORTE DEL PROYECTO: Analisis_convenio
+================================================================================
+
+ESTRUCTURA:
+📁 Analisis_convenio/
+  📁 outputs/
   📁 src/
     📁 config/
       📄 mtcc_config.yaml (362 bytes) [YAML] (14 líneas)
@@ -951,5 +3385,8 @@ if __name__ == "__main__":
         explorar_proyecto()
     else:
         main()
+================================================================================
+
+
 ================================================================================
 
